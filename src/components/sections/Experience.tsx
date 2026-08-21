@@ -11,7 +11,7 @@ function AnimatedCounter({ value, suffix, inView }: { value: number; suffix: str
     if (!inView) return;
     let start = 0;
     const duration = 2000;
-    const step = Math.ceil(value / (duration / 16));
+    const step = Math.max(1, Math.ceil(value / (duration / 16)));
     const timer = setInterval(() => {
       start += step;
       if (start >= value) {
@@ -36,8 +36,8 @@ export default function Experience() {
       <div
         style={{
           position: "absolute",
-          width: "400px",
-          height: "400px",
+          width: "min(400px, 80vw)",
+          height: "min(400px, 80vw)",
           borderRadius: "50%",
           background: "radial-gradient(circle, rgba(56,189,248,0.06) 0%, transparent 70%)",
           left: "-100px",
@@ -49,14 +49,14 @@ export default function Experience() {
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         <motion.div variants={staggerContainer} initial="hidden" animate={inView ? "visible" : "hidden"}>
           {/* Header */}
-          <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "80px" }}>
-            <span className="section-badge" style={{ marginBottom: "20px", display: "inline-flex" }}>
+          <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "clamp(40px, 6vw, 72px)" }}>
+            <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>
               💼 Experience
             </span>
-            <h2 className="section-title" style={{ color: "#f1f5f9", marginBottom: "16px", display: "block" }}>
+            <h2 className="section-title" style={{ color: "#f1f5f9", marginBottom: "14px", display: "block" }}>
               Professional <span className="gradient-text">Journey</span>
             </h2>
-            <p style={{ color: "rgba(148,163,184,0.7)", fontSize: "1rem", maxWidth: "480px", margin: "0 auto" }}>
+            <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "clamp(0.9rem, 2vw, 1rem)", maxWidth: "480px", margin: "0 auto" }}>
               Building impactful applications with dedication and passion
             </p>
           </motion.div>
@@ -67,9 +67,9 @@ export default function Experience() {
             ref={counterRef}
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-              gap: "24px",
-              marginBottom: "80px",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 140px), 1fr))",
+              gap: "clamp(12px, 2.5vw, 24px)",
+              marginBottom: "clamp(48px, 8vw, 80px)",
             }}
           >
             {achievements.map((ach, i) => (
@@ -81,7 +81,7 @@ export default function Experience() {
                 style={{
                   position: "relative",
                   textAlign: "center",
-                  padding: "40px 24px",
+                  padding: "clamp(24px, 4vw, 40px) clamp(12px, 2.5vw, 24px)",
                   background: "rgba(10,10,20,0.6)",
                   backdropFilter: "blur(20px)",
                   border: "1px solid rgba(139,92,246,0.12)",
@@ -89,16 +89,16 @@ export default function Experience() {
                   overflow: "hidden",
                   transition: "all 0.4s ease",
                 }}
-                whileHover={{ y: -8, borderColor: "rgba(139,92,246,0.3)", boxShadow: "0 20px 60px rgba(139,92,246,0.15)" }}
+                whileHover={{ y: -6, borderColor: "rgba(139,92,246,0.3)", boxShadow: "0 20px 60px rgba(139,92,246,0.15)" }}
               >
                 {/* Spinning gradient ring */}
                 <div style={{ position: "absolute", inset: 0, borderRadius: "20px", background: "conic-gradient(transparent 0deg, rgba(139,92,246,0.08) 60deg, transparent 120deg)", animation: "spin-slow 8s linear infinite", pointerEvents: "none" }} />
 
-                <div style={{ fontSize: "2rem", marginBottom: "12px" }}>{ach.icon}</div>
+                <div style={{ fontSize: "clamp(1.6rem, 3.5vw, 2rem)", marginBottom: "10px" }}>{ach.icon}</div>
                 <div
                   style={{
                     fontFamily: "'Space Grotesk', sans-serif",
-                    fontSize: "clamp(2rem, 5vw, 3rem)",
+                    fontSize: "clamp(1.75rem, 4.5vw, 2.8rem)",
                     fontWeight: 800,
                     background: "linear-gradient(135deg, #a78bfa, #38bdf8)",
                     WebkitBackgroundClip: "text",
@@ -110,7 +110,7 @@ export default function Experience() {
                 >
                   <AnimatedCounter value={ach.value} suffix={ach.suffix} inView={counterInView} />
                 </div>
-                <p style={{ color: "rgba(148,163,184,0.7)", fontSize: "0.85rem", fontWeight: 500 }}>
+                <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "clamp(0.75rem, 1.8vw, 0.85rem)", fontWeight: 500 }}>
                   {ach.label}
                 </p>
               </motion.div>
@@ -119,12 +119,12 @@ export default function Experience() {
 
           {/* Timeline */}
           <motion.div variants={fadeInUp} style={{ position: "relative" }}>
-            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.5rem", fontWeight: 700, color: "#f1f5f9", marginBottom: "40px", textAlign: "center" }}>
+            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.2rem, 3vw, 1.5rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "clamp(24px, 4vw, 40px)", textAlign: "center" }}>
               Work Experience
             </h3>
-            <div style={{ position: "relative", paddingLeft: "60px", maxWidth: "800px", margin: "0 auto" }}>
+            <div className="timeline-wrapper" style={{ position: "relative", paddingLeft: "clamp(36px, 6vw, 60px)", maxWidth: "800px", margin: "0 auto" }}>
               {/* Timeline line */}
-              <div className="timeline-line" />
+              <div className="timeline-line" style={{ left: "clamp(15px, 2.5vw, 20px)" }} />
 
               {/* Timeline item */}
               <motion.div
@@ -133,8 +133,8 @@ export default function Experience() {
                 transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" }}
               >
                 {/* Dot */}
-                <div className="timeline-dot" style={{ position: "absolute", left: 0, top: 0 }}>
-                  <span style={{ fontSize: "1rem" }}>💼</span>
+                <div className="timeline-dot" style={{ position: "absolute", left: 0, top: 0, width: "clamp(32px, 4vw, 40px)", height: "clamp(32px, 4vw, 40px)" }}>
+                  <span style={{ fontSize: "clamp(0.85rem, 2vw, 1rem)" }}>💼</span>
                 </div>
 
                 {/* Card */}
@@ -142,27 +142,27 @@ export default function Experience() {
                   className="glass-card"
                   style={{
                     borderRadius: "20px",
-                    padding: "32px",
+                    padding: "clamp(20px, 3.5vw, 32px)",
                     marginBottom: "32px",
                   }}
                 >
                   {/* Header */}
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px", marginBottom: "24px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "12px", marginBottom: "20px" }}>
                     <div>
-                      <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.3rem", fontWeight: 700, color: "#f1f5f9", marginBottom: "6px" }}>
+                      <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.1rem, 2.5vw, 1.3rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "4px" }}>
                         {experience.title}
                       </h4>
-                      <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.8rem", color: "#a78bfa" }}>
+                      <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.78rem", color: "#a78bfa" }}>
                         {experience.period}
                       </p>
                     </div>
                     <span
                       style={{
-                        padding: "6px 16px",
+                        padding: "5px 14px",
                         background: "rgba(74,222,128,0.1)",
                         border: "1px solid rgba(74,222,128,0.25)",
                         borderRadius: "100px",
-                        fontSize: "0.75rem",
+                        fontSize: "0.72rem",
                         fontWeight: 600,
                         color: "#4ade80",
                         fontFamily: "'JetBrains Mono', monospace",
@@ -174,7 +174,7 @@ export default function Experience() {
                   </div>
 
                   {/* Responsibilities */}
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "10px" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: "10px" }}>
                     {experience.responsibilities.map((resp, i) => (
                       <motion.div
                         key={i}
@@ -192,7 +192,7 @@ export default function Experience() {
                         }}
                       >
                         <span style={{ color: "#a78bfa", fontSize: "0.9rem", lineHeight: "1.5", flexShrink: 0, marginTop: "1px" }}>▹</span>
-                        <span style={{ color: "rgba(148,163,184,0.8)", fontSize: "0.85rem", lineHeight: 1.5 }}>{resp}</span>
+                        <span style={{ color: "rgba(148,163,184,0.85)", fontSize: "0.84rem", lineHeight: 1.5 }}>{resp}</span>
                       </motion.div>
                     ))}
                   </div>
@@ -204,9 +204,10 @@ export default function Experience() {
                 initial={{ opacity: 0, x: -30 }}
                 animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
                 transition={{ delay: 0.7, duration: 0.7, ease: "easeOut" }}
+                style={{ position: "relative" }}
               >
-                <div style={{ position: "absolute", left: 0, top: "auto", bottom: "-8px" }}>
-                  <div style={{ width: "40px", height: "40px", borderRadius: "50%", background: "rgba(56,189,248,0.1)", border: "1px solid rgba(56,189,248,0.2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1rem" }}>
+                <div style={{ position: "absolute", left: "calc(-1 * clamp(36px, 6vw, 60px))", top: "16px" }}>
+                  <div style={{ width: "clamp(32px, 4vw, 40px)", height: "clamp(32px, 4vw, 40px)", borderRadius: "50%", background: "rgba(56,189,248,0.1)", border: "1px solid rgba(56,189,248,0.2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.95rem" }}>
                     🚀
                   </div>
                 </div>
@@ -214,32 +215,33 @@ export default function Experience() {
                   className="glass-card"
                   style={{
                     borderRadius: "16px",
-                    padding: "24px 32px",
+                    padding: "clamp(18px, 3vw, 24px) clamp(18px, 3.5vw, 32px)",
                     display: "flex",
                     alignItems: "center",
-                    gap: "20px",
+                    gap: "16px",
+                    flexWrap: "wrap",
                   }}
                 >
                   <div
                     style={{
-                      width: "48px",
-                      height: "48px",
+                      width: "44px",
+                      height: "44px",
                       borderRadius: "12px",
                       background: "linear-gradient(135deg, rgba(56,189,248,0.2), rgba(139,92,246,0.2))",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      fontSize: "1.5rem",
+                      fontSize: "1.3rem",
                       flexShrink: 0,
                     }}
                   >
                     🔮
                   </div>
-                  <div>
-                    <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1rem", fontWeight: 700, color: "#e2e8f0", marginBottom: "4px" }}>
+                  <div style={{ flex: 1, minWidth: "180px" }}>
+                    <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "0.95rem", fontWeight: 700, color: "#e2e8f0", marginBottom: "3px" }}>
                       Open to New Opportunities
                     </h4>
-                    <p style={{ color: "rgba(148,163,184,0.6)", fontSize: "0.85rem" }}>
+                    <p style={{ color: "rgba(148,163,184,0.65)", fontSize: "0.82rem" }}>
                       Looking for exciting Flutter projects and collaborations
                     </p>
                   </div>
@@ -247,11 +249,11 @@ export default function Experience() {
                     href="mailto:abdulrehman78ali@gmail.com"
                     style={{
                       marginLeft: "auto",
-                      padding: "8px 20px",
+                      padding: "8px 18px",
                       background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
                       borderRadius: "10px",
                       color: "white",
-                      fontSize: "0.85rem",
+                      fontSize: "0.84rem",
                       fontWeight: 600,
                       textDecoration: "none",
                       whiteSpace: "nowrap",
@@ -269,3 +271,4 @@ export default function Experience() {
     </section>
   );
 }
+

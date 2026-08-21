@@ -18,7 +18,7 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: {
       <motion.div
         animate={{ x: direction === "left" ? [0, `-${50}%`] : [`-${50}%`, 0] }}
         transition={{ duration: speed, repeat: Infinity, ease: "linear" }}
-        style={{ display: "flex", gap: "16px", width: "max-content" }}
+        style={{ display: "flex", gap: "clamp(10px, 2vw, 16px)", width: "max-content" }}
       >
         {doubled.map((tech, i) => (
           <div
@@ -26,8 +26,8 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "10px",
-              padding: "10px 20px",
+              gap: "8px",
+              padding: "clamp(8px, 1.5vw, 10px) clamp(12px, 2.5vw, 20px)",
               background: "rgba(10,10,20,0.8)",
               backdropFilter: "blur(10px)",
               border: "1px solid rgba(139,92,246,0.12)",
@@ -38,16 +38,16 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: {
           >
             <div
               style={{
-                width: "28px",
-                height: "28px",
-                borderRadius: "8px",
+                width: "24px",
+                height: "24px",
+                borderRadius: "6px",
                 background: `${tech.color}20`,
                 border: `1px solid ${tech.color}40`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontFamily: "'JetBrains Mono', monospace",
-                fontSize: "0.6rem",
+                fontSize: "0.55rem",
                 fontWeight: 700,
                 color: tech.color,
               }}
@@ -57,9 +57,9 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: {
             <span
               style={{
                 fontFamily: "'Space Grotesk', sans-serif",
-                fontSize: "0.85rem",
+                fontSize: "clamp(0.78rem, 1.8vw, 0.85rem)",
                 fontWeight: 500,
-                color: "rgba(226,232,240,0.8)",
+                color: "rgba(226,232,240,0.85)",
               }}
             >
               {tech.name}
@@ -75,7 +75,7 @@ export default function TechStack() {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
-    <section ref={ref} style={{ padding: "80px 0", position: "relative", overflow: "hidden" }}>
+    <section ref={ref} style={{ padding: "clamp(48px, 6vw, 80px) 0", position: "relative", overflow: "hidden" }}>
       {/* Background line */}
       <div
         style={{
@@ -86,18 +86,18 @@ export default function TechStack() {
         }}
       />
 
-      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px", position: "relative", zIndex: 1 }}>
+      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 clamp(16px, 3vw, 24px)", position: "relative", zIndex: 1 }}>
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
         >
-          <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "48px" }}>
+          <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "clamp(32px, 5vw, 48px)" }}>
             <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>🔧 Tech Stack</span>
             <h2
               style={{
                 fontFamily: "'Space Grotesk', sans-serif",
-                fontSize: "clamp(1.5rem, 3vw, 2rem)",
+                fontSize: "clamp(1.4rem, 3.5vw, 2rem)",
                 fontWeight: 700,
                 color: "#f1f5f9",
                 letterSpacing: "-0.02em",
@@ -110,10 +110,11 @@ export default function TechStack() {
       </div>
 
       {/* Marquee rows */}
-      <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "clamp(10px, 2vw, 16px)" }}>
         <MarqueeRow items={row1} direction="left" speed={35} />
         <MarqueeRow items={row2.length > 0 ? row2 : row1} direction="right" speed={30} />
       </div>
     </section>
   );
 }
+

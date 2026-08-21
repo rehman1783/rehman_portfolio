@@ -65,8 +65,8 @@ export default function GitHub() {
       <div
         style={{
           position: "absolute",
-          width: "500px",
-          height: "500px",
+          width: "min(500px, 80vw)",
+          height: "min(500px, 80vw)",
           borderRadius: "50%",
           background: "radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%)",
           right: "-150px",
@@ -78,26 +78,26 @@ export default function GitHub() {
       <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         <motion.div variants={staggerContainer} initial="hidden" animate={inView ? "visible" : "hidden"}>
           {/* Header */}
-          <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "80px" }}>
-            <span className="section-badge" style={{ marginBottom: "20px", display: "inline-flex" }}>⭐ GitHub</span>
-            <h2 className="section-title" style={{ color: "#f1f5f9", marginBottom: "16px", display: "block" }}>
+          <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "clamp(40px, 6vw, 72px)" }}>
+            <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>⭐ GitHub</span>
+            <h2 className="section-title" style={{ color: "#f1f5f9", marginBottom: "14px", display: "block" }}>
               GitHub <span className="gradient-text">Activity</span>
             </h2>
-            <p style={{ color: "rgba(148,163,184,0.7)", fontSize: "1rem", maxWidth: "480px", margin: "0 auto" }}>
+            <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "clamp(0.9rem, 2vw, 1rem)", maxWidth: "480px", margin: "0 auto" }}>
               Open source contributions and project repositories
             </p>
           </motion.div>
 
           {/* GitHub Profile Card */}
-          <motion.div variants={fadeInUp} style={{ marginBottom: "40px" }}>
+          <motion.div variants={fadeInUp} style={{ marginBottom: "clamp(24px, 4vw, 40px)" }}>
             <div
               className="glass-card"
               style={{
                 borderRadius: "20px",
-                padding: "32px",
+                padding: "clamp(20px, 3.5vw, 32px)",
                 display: "flex",
                 alignItems: "center",
-                gap: "24px",
+                gap: "clamp(16px, 3vw, 24px)",
                 flexWrap: "wrap",
                 background: "linear-gradient(135deg, rgba(139,92,246,0.06), rgba(56,189,248,0.03))",
                 border: "1px solid rgba(139,92,246,0.15)",
@@ -106,14 +106,14 @@ export default function GitHub() {
               {/* Avatar */}
               <div
                 style={{
-                  width: "80px",
-                  height: "80px",
+                  width: "clamp(60px, 8vw, 80px)",
+                  height: "clamp(60px, 8vw, 80px)",
                   borderRadius: "50%",
                   background: "linear-gradient(135deg, #7c3aed, #4f46e5, #2563eb)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontSize: "2rem",
+                  fontSize: "clamp(1.6rem, 3vw, 2rem)",
                   boxShadow: "0 0 30px rgba(139,92,246,0.3)",
                   flexShrink: 0,
                 }}
@@ -121,30 +121,30 @@ export default function GitHub() {
                 👨‍💻
               </div>
 
-              <div style={{ flex: 1, minWidth: "200px" }}>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.4rem", fontWeight: 700, color: "#f1f5f9", marginBottom: "4px" }}>
+              <div style={{ flex: 1, minWidth: "180px" }}>
+                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.2rem, 3vw, 1.4rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "2px" }}>
                   Abdul Rehman
                 </h3>
-                <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.85rem", color: "#a78bfa", marginBottom: "12px" }}>
+                <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.8rem", color: "#a78bfa", marginBottom: "8px" }}>
                   @rehman1783
                 </p>
-                <p style={{ color: "rgba(148,163,184,0.7)", fontSize: "0.9rem" }}>
+                <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "clamp(0.82rem, 1.8vw, 0.9rem)" }}>
                   Flutter Developer | Building cross-platform mobile apps 📱
                 </p>
               </div>
 
               {/* Stats */}
-              <div style={{ display: "flex", gap: "32px", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: "clamp(16px, 3vw, 32px)", flexWrap: "wrap" }}>
                 {[
                   { label: "Repos", value: "15+" },
                   { label: "Commits", value: "500+" },
                   { label: "Stars", value: "74+" },
                 ].map((stat) => (
                   <div key={stat.label} style={{ textAlign: "center" }}>
-                    <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.5rem", fontWeight: 800, background: "linear-gradient(135deg, #a78bfa, #38bdf8)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                    <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.2rem, 3vw, 1.5rem)", fontWeight: 800, background: "linear-gradient(135deg, #a78bfa, #38bdf8)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
                       {stat.value}
                     </div>
-                    <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                    <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em" }}>
                       {stat.label}
                     </div>
                   </div>
@@ -156,7 +156,7 @@ export default function GitHub() {
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  padding: "10px 24px",
+                  padding: "10px clamp(16px, 3vw, 24px)",
                   background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
                   borderRadius: "10px",
                   color: "white",
@@ -174,19 +174,19 @@ export default function GitHub() {
           </motion.div>
 
           {/* Contribution Graph */}
-          <motion.div variants={fadeInUp} style={{ marginBottom: "40px" }}>
+          <motion.div variants={fadeInUp} style={{ marginBottom: "clamp(24px, 4vw, 40px)" }}>
             <div
-              className="glass-card"
-              style={{ borderRadius: "20px", padding: "32px", overflowX: "auto" }}
+              className="glass-card custom-scrollbar"
+              style={{ borderRadius: "20px", padding: "clamp(20px, 3.5vw, 32px)", overflowX: "auto" }}
             >
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1rem", fontWeight: 700, color: "#f1f5f9", marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
-                📊 Contribution Graph
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.75rem", color: "rgba(148,163,184,0.4)", fontWeight: 400 }}>
-                  (Last 52 weeks)
+              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.95rem, 2vw, 1rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "20px", display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                <span>📊 Contribution Graph</span>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "rgba(148,163,184,0.5)", fontWeight: 400 }}>
+                  (Last 52 weeks • Swipe to explore)
                 </span>
               </h3>
 
-              <div style={{ display: "flex", gap: "3px", width: "max-content" }}>
+              <div style={{ display: "flex", gap: "3px", width: "max-content", paddingBottom: "8px" }}>
                 {contributions.map((week, wi) => (
                   <div key={wi} style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
                     {week.map((day, di) => (
@@ -215,27 +215,27 @@ export default function GitHub() {
               </div>
 
               {/* Legend */}
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "16px" }}>
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.4)" }}>Less</span>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "12px" }}>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.4)" }}>Less</span>
                 {intensityColors.map((c, i) => (
-                  <div key={i} style={{ width: "12px", height: "12px", borderRadius: "2px", background: c }} />
+                  <div key={i} style={{ width: "10px", height: "10px", borderRadius: "2px", background: c }} />
                 ))}
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.4)" }}>More</span>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.4)" }}>More</span>
               </div>
             </div>
           </motion.div>
 
           {/* Languages & Repos Grid */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: "24px", marginBottom: "40px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "clamp(16px, 3vw, 24px)", marginBottom: "clamp(24px, 4vw, 40px)" }}>
             {/* Language Stats */}
             <motion.div variants={fadeInUp}>
-              <div className="glass-card" style={{ borderRadius: "20px", padding: "32px", height: "100%" }}>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1rem", fontWeight: 700, color: "#f1f5f9", marginBottom: "24px" }}>
+              <div className="glass-card" style={{ borderRadius: "20px", padding: "clamp(20px, 3.5vw, 32px)", height: "100%" }}>
+                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.95rem, 2vw, 1rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "20px" }}>
                   🎨 Top Languages
                 </h3>
 
                 {/* Color bar */}
-                <div style={{ display: "flex", height: "8px", borderRadius: "100px", overflow: "hidden", marginBottom: "24px", gap: "2px" }}>
+                <div style={{ display: "flex", height: "8px", borderRadius: "100px", overflow: "hidden", marginBottom: "20px", gap: "2px" }}>
                   {languages.map((lang) => (
                     <motion.div
                       key={lang.name}
@@ -249,12 +249,12 @@ export default function GitHub() {
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                   {languages.map((lang, i) => (
-                    <div key={lang.name} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                    <div key={lang.name} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                       <div style={{ width: "10px", height: "10px", borderRadius: "50%", background: lang.color, flexShrink: 0 }} />
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "0.88rem", color: "rgba(226,232,240,0.8)", flex: 1 }}>
+                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "0.85rem", color: "rgba(226,232,240,0.85)", flex: "1 1 auto", minWidth: "60px" }}>
                         {lang.name}
                       </span>
-                      <div style={{ width: "120px", height: "4px", background: "rgba(255,255,255,0.06)", borderRadius: "100px", overflow: "hidden" }}>
+                      <div style={{ flex: "1 1 60px", minWidth: "40px", maxWidth: "120px", height: "4px", background: "rgba(255,255,255,0.06)", borderRadius: "100px", overflow: "hidden" }}>
                         <motion.div
                           initial={{ width: 0 }}
                           animate={inView ? { width: `${lang.percent}%` } : { width: 0 }}
@@ -262,7 +262,7 @@ export default function GitHub() {
                           style={{ height: "100%", background: lang.color, borderRadius: "100px" }}
                         />
                       </div>
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.75rem", color: "rgba(148,163,184,0.5)", minWidth: "32px", textAlign: "right" }}>
+                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "rgba(148,163,184,0.6)", minWidth: "28px", textAlign: "right" }}>
                         {lang.percent}%
                       </span>
                     </div>
@@ -273,11 +273,11 @@ export default function GitHub() {
 
             {/* GitHub Stats */}
             <motion.div variants={fadeInUp}>
-              <div className="glass-card" style={{ borderRadius: "20px", padding: "32px", height: "100%" }}>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1rem", fontWeight: 700, color: "#f1f5f9", marginBottom: "24px" }}>
+              <div className="glass-card" style={{ borderRadius: "20px", padding: "clamp(20px, 3.5vw, 32px)", height: "100%" }}>
+                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.95rem, 2vw, 1rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "20px" }}>
                   📈 GitHub Stats
                 </h3>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 110px), 1fr))", gap: "clamp(10px, 2vw, 16px)" }}>
                   {[
                     { label: "Total Stars", value: "74+", icon: "⭐" },
                     { label: "Total Forks", value: "29+", icon: "🍴" },
@@ -289,18 +289,18 @@ export default function GitHub() {
                     <div
                       key={stat.label}
                       style={{
-                        padding: "16px",
+                        padding: "clamp(10px, 2vw, 16px)",
                         background: "rgba(255,255,255,0.02)",
                         border: "1px solid rgba(255,255,255,0.04)",
                         borderRadius: "12px",
                         textAlign: "center",
                       }}
                     >
-                      <div style={{ fontSize: "1.4rem", marginBottom: "6px" }}>{stat.icon}</div>
-                      <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.2rem", fontWeight: 800, color: "#a78bfa", marginBottom: "4px" }}>
+                      <div style={{ fontSize: "1.2rem", marginBottom: "4px" }}>{stat.icon}</div>
+                      <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1rem, 2.5vw, 1.2rem)", fontWeight: 800, color: "#a78bfa", marginBottom: "2px" }}>
                         {stat.value}
                       </div>
-                      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.65rem", color: "rgba(148,163,184,0.4)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.62rem", color: "rgba(148,163,184,0.45)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                         {stat.label}
                       </div>
                     </div>
@@ -312,14 +312,14 @@ export default function GitHub() {
 
           {/* Repositories */}
           <motion.div variants={fadeInUp}>
-            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.1rem", fontWeight: 700, color: "#f1f5f9", marginBottom: "24px" }}>
+            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1rem, 2.5vw, 1.1rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "20px" }}>
               📁 Latest Repositories
             </h3>
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-                gap: "16px",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))",
+                gap: "clamp(12px, 2vw, 16px)",
               }}
             >
               {repos.map((repo, i) => (
@@ -330,10 +330,10 @@ export default function GitHub() {
                   rel="noopener noreferrer"
                   initial={{ opacity: 0, y: 20 }}
                   animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                  transition={{ delay: i * 0.08 + 0.3, duration: 0.5, ease: "easeOut" }}
+                  transition={{ delay: i * 0.06 + 0.2, duration: 0.5, ease: "easeOut" }}
                   whileHover={{ y: -4, borderColor: "rgba(139,92,246,0.3)" }}
                   style={{
-                    padding: "20px",
+                    padding: "clamp(14px, 2.5vw, 20px)",
                     background: "rgba(10,10,20,0.6)",
                     backdropFilter: "blur(20px)",
                     border: "1px solid rgba(139,92,246,0.1)",
@@ -341,31 +341,31 @@ export default function GitHub() {
                     textDecoration: "none",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "10px",
+                    gap: "8px",
                     transition: "all 0.3s ease",
                     cursor: "pointer",
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                    <span style={{ fontSize: "1.1rem" }}>📦</span>
-                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.82rem", fontWeight: 600, color: "#a78bfa" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                    <span style={{ fontSize: "1rem" }}>📦</span>
+                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.8rem", fontWeight: 600, color: "#a78bfa", wordBreak: "break-all" }}>
                       {repo.name}
                     </span>
                   </div>
-                  <p style={{ color: "rgba(148,163,184,0.7)", fontSize: "0.82rem", lineHeight: 1.6 }}>
+                  <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "0.8rem", lineHeight: 1.6 }}>
                     {repo.desc}
                   </p>
-                  <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "auto" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "auto", flexWrap: "wrap" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                      <div style={{ width: "10px", height: "10px", borderRadius: "50%", background: langColors[repo.lang] || "#666" }} />
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "rgba(148,163,184,0.5)" }}>
+                      <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: langColors[repo.lang] || "#666" }} />
+                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.5)" }}>
                         {repo.lang}
                       </span>
                     </div>
-                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "rgba(148,163,184,0.5)" }}>
+                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.5)" }}>
                       ⭐ {repo.stars}
                     </span>
-                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "rgba(148,163,184,0.5)" }}>
+                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.5)" }}>
                       🍴 {repo.forks}
                     </span>
                   </div>
@@ -375,7 +375,7 @@ export default function GitHub() {
           </motion.div>
 
           {/* GitHub CTA */}
-          <motion.div variants={fadeInUp} style={{ marginTop: "48px", textAlign: "center" }}>
+          <motion.div variants={fadeInUp} style={{ marginTop: "clamp(36px, 6vw, 48px)", textAlign: "center" }}>
             <a
               href="https://github.com/rehman1783"
               target="_blank"
@@ -384,11 +384,11 @@ export default function GitHub() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "10px",
-                padding: "14px 32px",
+                padding: "13px clamp(20px, 4vw, 32px)",
                 background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
                 borderRadius: "12px",
                 color: "white",
-                fontSize: "0.95rem",
+                fontSize: "0.92rem",
                 fontWeight: 600,
                 fontFamily: "'Space Grotesk', sans-serif",
                 textDecoration: "none",
@@ -396,7 +396,7 @@ export default function GitHub() {
               }}
             >
               <span>⭐</span>
-              Follow on GitHub
+              <span>Follow on GitHub</span>
               <span>↗</span>
             </a>
           </motion.div>
@@ -405,3 +405,4 @@ export default function GitHub() {
     </section>
   );
 }
+

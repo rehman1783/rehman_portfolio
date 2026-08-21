@@ -12,10 +12,10 @@ function SkillCard({ skill, index, inView }: {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-      transition={{ delay: index * 0.06 + 0.2, duration: 0.5, ease: "easeOut" }}
+      transition={{ delay: index * 0.05 + 0.15, duration: 0.5, ease: "easeOut" }}
       whileHover={{ y: -4 }}
       style={{
-        padding: "20px",
+        padding: "clamp(14px, 2.5vw, 20px)",
         background: "rgba(10,10,20,0.6)",
         backdropFilter: "blur(20px)",
         border: "1px solid rgba(139,92,246,0.1)",
@@ -24,10 +24,10 @@ function SkillCard({ skill, index, inView }: {
         cursor: "default",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <span style={{ fontSize: "1.2rem" }}>{skill.icon}</span>
-          <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "0.9rem", fontWeight: 600, color: "#e2e8f0" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "10px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <span style={{ fontSize: "1.15rem" }}>{skill.icon}</span>
+          <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.82rem, 2vw, 0.9rem)", fontWeight: 600, color: "#e2e8f0" }}>
             {skill.name}
           </span>
         </div>
@@ -39,7 +39,7 @@ function SkillCard({ skill, index, inView }: {
         <motion.div
           initial={{ width: "0%" }}
           animate={inView ? { width: `${skill.level}%` } : { width: "0%" }}
-          transition={{ delay: index * 0.06 + 0.5, duration: 1, ease: "easeOut" }}
+          transition={{ delay: index * 0.05 + 0.4, duration: 1, ease: "easeOut" }}
           style={{
             height: "100%",
             borderRadius: "100px",
@@ -61,8 +61,8 @@ export default function Skills() {
       <div
         style={{
           position: "absolute",
-          width: "600px",
-          height: "600px",
+          width: "min(600px, 90vw)",
+          height: "min(600px, 90vw)",
           borderRadius: "50%",
           background: "radial-gradient(circle, rgba(139,92,246,0.05) 0%, transparent 70%)",
           right: "-200px",
@@ -78,19 +78,19 @@ export default function Skills() {
       <div style={{ maxWidth: "1280px", margin: "0 auto", position: "relative", zIndex: 1 }}>
         <motion.div variants={staggerContainer} initial="hidden" animate={inView ? "visible" : "hidden"}>
           {/* Header */}
-          <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "80px" }}>
-            <span className="section-badge" style={{ marginBottom: "20px", display: "inline-flex" }}>⚡ Skills</span>
-            <h2 className="section-title" style={{ color: "#f1f5f9", marginBottom: "16px", display: "block" }}>
+          <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "clamp(40px, 6vw, 72px)" }}>
+            <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>⚡ Skills</span>
+            <h2 className="section-title" style={{ color: "#f1f5f9", marginBottom: "14px", display: "block" }}>
               Technical <span className="gradient-text">Expertise</span>
             </h2>
-            <p style={{ color: "rgba(148,163,184,0.7)", fontSize: "1rem", maxWidth: "480px", margin: "0 auto" }}>
+            <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "clamp(0.9rem, 2vw, 1rem)", maxWidth: "480px", margin: "0 auto" }}>
               Tools and technologies I use to bring ideas to life
             </p>
           </motion.div>
 
           {/* Primary Skills */}
           <motion.div variants={fadeInUp}>
-            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.1rem", fontWeight: 700, color: "#a78bfa", marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
+            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.95rem, 2.5vw, 1.1rem)", fontWeight: 700, color: "#a78bfa", marginBottom: "20px", display: "flex", alignItems: "center", gap: "10px" }}>
               <span style={{ width: "24px", height: "1px", background: "linear-gradient(90deg, #8b5cf6, transparent)" }} />
               Primary Skills
               <span style={{ width: "24px", height: "1px", background: "linear-gradient(90deg, transparent, #8b5cf6)" }} />
@@ -98,9 +98,9 @@ export default function Skills() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-                gap: "16px",
-                marginBottom: "48px",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 240px), 1fr))",
+                gap: "14px",
+                marginBottom: "clamp(36px, 5vw, 48px)",
               }}
             >
               {primarySkills.map((skill, i) => (
@@ -111,7 +111,7 @@ export default function Skills() {
 
           {/* Additional Skills */}
           <motion.div variants={fadeInUp}>
-            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.1rem", fontWeight: 700, color: "#38bdf8", marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px" }}>
+            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.95rem, 2.5vw, 1.1rem)", fontWeight: 700, color: "#38bdf8", marginBottom: "20px", display: "flex", alignItems: "center", gap: "10px" }}>
               <span style={{ width: "24px", height: "1px", background: "linear-gradient(90deg, #38bdf8, transparent)" }} />
               Additional Skills
               <span style={{ width: "24px", height: "1px", background: "linear-gradient(90deg, transparent, #38bdf8)" }} />
@@ -119,9 +119,9 @@ export default function Skills() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-                gap: "16px",
-                marginBottom: "64px",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 240px), 1fr))",
+                gap: "14px",
+                marginBottom: "clamp(40px, 6vw, 64px)",
               }}
             >
               {additionalSkills.map((skill, i) => (
@@ -134,24 +134,24 @@ export default function Skills() {
           <motion.div variants={fadeInUp}>
             <div
               className="glass-card"
-              style={{ borderRadius: "20px", padding: "40px" }}
+              style={{ borderRadius: "20px", padding: "clamp(20px, 4vw, 40px)" }}
             >
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.1rem", fontWeight: 700, color: "#f1f5f9", marginBottom: "24px", textAlign: "center" }}>
+              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.95rem, 2.5vw, 1.1rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "20px", textAlign: "center" }}>
                 Full Tech Stack
               </h3>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "center" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center" }}>
                 {techStack.map((tech, i) => (
                   <motion.div
                     key={tech.name}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                    transition={{ delay: i * 0.04 + 0.5, duration: 0.4, ease: "easeOut" }}
-                    whileHover={{ scale: 1.08, y: -3 }}
+                    transition={{ delay: i * 0.03 + 0.4, duration: 0.4, ease: "easeOut" }}
+                    whileHover={{ scale: 1.06, y: -2 }}
                     style={{
                       display: "flex",
                       alignItems: "center",
                       gap: "8px",
-                      padding: "8px 16px",
+                      padding: "6px clamp(10px, 2vw, 16px)",
                       background: "rgba(255,255,255,0.03)",
                       border: "1px solid rgba(255,255,255,0.07)",
                       borderRadius: "100px",
@@ -161,9 +161,9 @@ export default function Skills() {
                   >
                     <span
                       style={{
-                        width: "20px",
-                        height: "20px",
-                        borderRadius: "6px",
+                        width: "18px",
+                        height: "18px",
+                        borderRadius: "5px",
                         background: `${tech.color}25`,
                         border: `1px solid ${tech.color}40`,
                         display: "flex",
@@ -181,9 +181,10 @@ export default function Skills() {
                     <span
                       style={{
                         fontFamily: "'Space Grotesk', sans-serif",
-                        fontSize: "0.8rem",
+                        fontSize: "clamp(0.75rem, 1.8vw, 0.8rem)",
                         fontWeight: 500,
-                        color: "rgba(226,232,240,0.8)",
+                        color: "rgba(226,232,240,0.85)",
+                        whiteSpace: "nowrap",
                       }}
                     >
                       {tech.name}
@@ -198,3 +199,4 @@ export default function Skills() {
     </section>
   );
 }
+

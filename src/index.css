@@ -648,19 +648,21 @@
   .tag-docker { color: #2496ed; border-color: rgba(36, 150, 237, 0.3); background: rgba(36, 150, 237, 0.08); }
   .tag-getx { color: #8b5cf6; border-color: rgba(139, 92, 246, 0.3); background: rgba(139, 92, 246, 0.08); }
 
-  @media (max-width: 768px) {
-    body { cursor: auto; }
-    .cursor-dot, .cursor-ring { display: none; }
+  @media (hover: none), (pointer: coarse), (max-width: 768px) {
+    body { cursor: auto !important; }
+    .cursor-dot, .cursor-ring { display: none !important; }
+  }
 
+  @media (max-width: 768px) {
     .section-title {
-      font-size: clamp(1.8rem, 6vw, 2.5rem);
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
     }
 
     .back-to-top {
       bottom: 20px;
-      right: 20px;
-      width: 44px;
-      height: 44px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
     }
   }
 
@@ -675,15 +677,48 @@
     padding: 120px 24px;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1024px) {
     .section-padding {
-      padding: 80px 20px;
+      padding: 96px 20px;
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
     .section-padding {
-      padding: 64px 16px;
+      padding: 72px 16px;
     }
   }
+
+  @media (max-width: 480px) {
+    .section-padding {
+      padding: 56px 12px;
+    }
+  }
+
+  /* Responsive scrollbar helper for horizontal scrolling tables/graphs */
+  .custom-scrollbar {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(139, 92, 246, 0.3) rgba(255, 255, 255, 0.02);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.3);
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.6);
+  }
 }
+

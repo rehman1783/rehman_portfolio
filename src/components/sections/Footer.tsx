@@ -36,7 +36,7 @@ export default function Footer() {
           position: "relative",
           background: "rgba(3,3,8,0.95)",
           borderTop: "1px solid rgba(139,92,246,0.1)",
-          padding: "64px 24px 32px",
+          padding: "clamp(48px, 6vw, 64px) clamp(16px, 3vw, 24px) clamp(24px, 4vw, 32px)",
           overflow: "hidden",
         }}
       >
@@ -44,8 +44,8 @@ export default function Footer() {
         <div
           style={{
             position: "absolute",
-            width: "600px",
-            height: "300px",
+            width: "min(600px, 90vw)",
+            height: "min(300px, 50vw)",
             borderRadius: "50%",
             background: "radial-gradient(circle, rgba(139,92,246,0.04) 0%, transparent 70%)",
             top: "-100px",
@@ -60,9 +60,9 @@ export default function Footer() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-              gap: "48px",
-              marginBottom: "64px",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+              gap: "clamp(32px, 5vw, 48px)",
+              marginBottom: "clamp(40px, 6vw, 64px)",
             }}
           >
             {/* Brand */}
@@ -72,13 +72,13 @@ export default function Footer() {
                   display: "flex",
                   alignItems: "center",
                   gap: "12px",
-                  marginBottom: "20px",
+                  marginBottom: "16px",
                 }}
               >
                 <div
                   style={{
-                    width: "40px",
-                    height: "40px",
+                    width: "38px",
+                    height: "38px",
                     borderRadius: "10px",
                     background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
                     display: "flex",
@@ -86,7 +86,7 @@ export default function Footer() {
                     justifyContent: "center",
                     fontFamily: "'JetBrains Mono', monospace",
                     fontWeight: 700,
-                    fontSize: "0.85rem",
+                    fontSize: "0.82rem",
                     color: "white",
                     boxShadow: "0 0 20px rgba(139,92,246,0.3)",
                   }}
@@ -106,21 +106,22 @@ export default function Footer() {
               </div>
               <p
                 style={{
-                  color: "rgba(148,163,184,0.6)",
-                  fontSize: "0.88rem",
+                  color: "rgba(148,163,184,0.65)",
+                  fontSize: "clamp(0.82rem, 1.8vw, 0.88rem)",
                   lineHeight: 1.75,
-                  marginBottom: "24px",
+                  marginBottom: "20px",
                   maxWidth: "280px",
                 }}
               >
                 Senior Flutter Developer crafting beautiful, performant cross-platform mobile experiences.
               </p>
               {/* Social links */}
-              <div style={{ display: "flex", gap: "12px" }}>
+              <div style={{ display: "flex", gap: "10px" }}>
                 <a
                   href={developerInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="GitHub Profile"
                   style={{
                     width: "36px",
                     height: "36px",
@@ -130,7 +131,7 @@ export default function Footer() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "1rem",
+                    fontSize: "0.95rem",
                     textDecoration: "none",
                     transition: "all 0.25s ease",
                   }}
@@ -139,6 +140,7 @@ export default function Footer() {
                 </a>
                 <a
                   href={`mailto:${developerInfo.email}`}
+                  aria-label="Send Email"
                   style={{
                     width: "36px",
                     height: "36px",
@@ -148,7 +150,7 @@ export default function Footer() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "1rem",
+                    fontSize: "0.95rem",
                     textDecoration: "none",
                     transition: "all 0.25s ease",
                   }}
@@ -157,6 +159,7 @@ export default function Footer() {
                 </a>
                 <a
                   href={`tel:${developerInfo.phone.replace(/\s/g, "")}`}
+                  aria-label="Call Developer"
                   style={{
                     width: "36px",
                     height: "36px",
@@ -166,7 +169,7 @@ export default function Footer() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "1rem",
+                    fontSize: "0.95rem",
                     textDecoration: "none",
                     transition: "all 0.25s ease",
                   }}
@@ -186,7 +189,7 @@ export default function Footer() {
                   color: "rgba(148,163,184,0.4)",
                   textTransform: "uppercase",
                   letterSpacing: "0.12em",
-                  marginBottom: "20px",
+                  marginBottom: "16px",
                 }}
               >
                 Navigation
@@ -194,8 +197,8 @@ export default function Footer() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: "8px",
+                  gridTemplateColumns: "repeat(2, 1fr)",
+                  gap: "6px",
                 }}
               >
                 {navLinks.map((link) => (
@@ -207,15 +210,15 @@ export default function Footer() {
                       border: "none",
                       cursor: "pointer",
                       textAlign: "left",
-                      color: "rgba(148,163,184,0.6)",
-                      fontSize: "0.88rem",
+                      color: "rgba(148,163,184,0.65)",
+                      fontSize: "clamp(0.82rem, 1.8vw, 0.88rem)",
                       fontFamily: "'Space Grotesk', sans-serif",
                       fontWeight: 500,
                       padding: "4px 0",
                       transition: "color 0.2s ease",
                     }}
                     onMouseEnter={(e) => (e.currentTarget.style.color = "#a78bfa")}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(148,163,184,0.6)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(148,163,184,0.65)")}
                   >
                     {link.label}
                   </button>
@@ -233,12 +236,12 @@ export default function Footer() {
                   color: "rgba(148,163,184,0.4)",
                   textTransform: "uppercase",
                   letterSpacing: "0.12em",
-                  marginBottom: "20px",
+                  marginBottom: "16px",
                 }}
               >
                 Contact
               </h4>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 {[
                   { icon: "📧", value: developerInfo.email },
                   { icon: "📞", value: developerInfo.phone },
@@ -250,11 +253,12 @@ export default function Footer() {
                       display: "flex",
                       alignItems: "center",
                       gap: "10px",
-                      color: "rgba(148,163,184,0.6)",
+                      color: "rgba(148,163,184,0.65)",
+                      minWidth: 0,
                     }}
                   >
-                    <span style={{ fontSize: "0.9rem" }}>{item.icon}</span>
-                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.78rem" }}>
+                    <span style={{ fontSize: "0.88rem", flexShrink: 0 }}>{item.icon}</span>
+                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "clamp(0.72rem, 1.6vw, 0.78rem)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {item.value}
                     </span>
                   </div>
@@ -264,18 +268,19 @@ export default function Footer() {
               {/* Availability */}
               <div
                 style={{
-                  marginTop: "24px",
-                  padding: "12px 16px",
+                  marginTop: "20px",
+                  padding: "10px 14px",
                   background: "rgba(74,222,128,0.06)",
                   border: "1px solid rgba(74,222,128,0.15)",
                   borderRadius: "10px",
                   display: "flex",
                   alignItems: "center",
                   gap: "10px",
+                  maxWidth: "max-content",
                 }}
               >
                 <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#4ade80", boxShadow: "0 0 8px #4ade80", flexShrink: 0 }} />
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.75rem", color: "#4ade80" }}>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "#4ade80" }}>
                   Available for hire
                 </span>
               </div>
@@ -283,7 +288,7 @@ export default function Footer() {
           </div>
 
           {/* Divider */}
-          <div style={{ height: "1px", background: "rgba(139,92,246,0.1)", marginBottom: "32px" }} />
+          <div style={{ height: "1px", background: "rgba(139,92,246,0.1)", marginBottom: "28px" }} />
 
           {/* Bottom */}
           <div
@@ -292,20 +297,20 @@ export default function Footer() {
               alignItems: "center",
               justifyContent: "space-between",
               flexWrap: "wrap",
-              gap: "16px",
+              gap: "14px",
             }}
           >
-            <p style={{ color: "rgba(148,163,184,0.4)", fontSize: "0.82rem", fontFamily: "'Space Grotesk', sans-serif" }}>
+            <p style={{ color: "rgba(148,163,184,0.45)", fontSize: "clamp(0.75rem, 1.6vw, 0.82rem)", fontFamily: "'Space Grotesk', sans-serif" }}>
               © {new Date().getFullYear()} Abdul Rehman. Built with ❤️ using React & Tailwind CSS
             </p>
-            <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: "clamp(12px, 2.5vw, 24px)", flexWrap: "wrap" }}>
               {["Flutter", "React", "TypeScript", "Framer Motion"].map((tech) => (
                 <span
                   key={tech}
                   style={{
                     fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: "0.72rem",
-                    color: "rgba(148,163,184,0.3)",
+                    fontSize: "0.7rem",
+                    color: "rgba(148,163,184,0.35)",
                   }}
                 >
                   {tech}
@@ -330,3 +335,4 @@ export default function Footer() {
     </>
   );
 }
+

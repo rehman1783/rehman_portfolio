@@ -4,9 +4,21 @@ import { developerInfo } from "../../data/portfolio";
 
 const ROLES = developerInfo.roles;
 
+const floatingIconsData = [
+  { icon: "📱", x: "8%", y: "20%", delay: 0, size: "2rem" },
+  { icon: "⚡", x: "88%", y: "15%", delay: 0.5, size: "1.8rem" },
+  { icon: "🔥", x: "5%", y: "70%", delay: 1, size: "1.6rem" },
+  { icon: "🎯", x: "92%", y: "65%", delay: 1.5, size: "1.7rem" },
+  { icon: "🚀", x: "15%", y: "45%", delay: 0.8, size: "1.5rem" },
+  { icon: "💜", x: "80%", y: "40%", delay: 1.2, size: "1.4rem" },
+  { icon: "🧩", x: "75%", y: "80%", delay: 0.3, size: "1.6rem" },
+  { icon: "⚙️", x: "25%", y: "85%", delay: 0.9, size: "1.5rem" },
+];
+
 function FloatingIcon({ item, index }: { item: typeof floatingIconsData[0]; index: number }) {
   return (
     <motion.div
+      className="hero-floating-icon"
       initial={{ opacity: 0, scale: 0 }}
       animate={{
         opacity: 0.6,
@@ -34,19 +46,6 @@ function FloatingIcon({ item, index }: { item: typeof floatingIconsData[0]; inde
     </motion.div>
   );
 }
-
-const floatingIconsData = [
-  { icon: "📱", x: "8%", y: "20%", delay: 0, size: "2rem" },
-  { icon: "⚡", x: "88%", y: "15%", delay: 0.5, size: "1.8rem" },
-  { icon: "🔥", x: "5%", y: "70%", delay: 1, size: "1.6rem" },
-  { icon: "🎯", x: "92%", y: "65%", delay: 1.5, size: "1.7rem" },
-  { icon: "🚀", x: "15%", y: "45%", delay: 0.8, size: "1.5rem" },
-  { icon: "💜", x: "80%", y: "40%", delay: 1.2, size: "1.4rem" },
-  { icon: "🧩", x: "75%", y: "80%", delay: 0.3, size: "1.6rem" },
-  { icon: "⚙️", x: "25%", y: "85%", delay: 0.9, size: "1.5rem" },
-];
-
-const floatingIcons = floatingIconsData;
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -100,8 +99,9 @@ export default function Hero() {
     }[] = [];
 
     const colors = ["rgba(139,92,246,", "rgba(56,189,248,", "rgba(236,72,153,"];
+    const count = window.innerWidth < 768 ? 30 : 60;
 
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -178,8 +178,8 @@ export default function Hero() {
         alignItems: "center",
         justifyContent: "center",
         overflow: "hidden",
-        paddingTop: "80px",
-        paddingBottom: "40px",
+        paddingTop: "clamp(80px, 12vh, 120px)",
+        paddingBottom: "clamp(40px, 6vh, 60px)",
       }}
     >
       {/* Particle Canvas */}
@@ -197,8 +197,8 @@ export default function Hero() {
       <div
         className="hero-orb"
         style={{
-          width: "600px",
-          height: "600px",
+          width: "min(600px, 90vw)",
+          height: "min(600px, 90vw)",
           background: "radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%)",
           top: "-100px",
           left: "-100px",
@@ -208,8 +208,8 @@ export default function Hero() {
       <div
         className="hero-orb"
         style={{
-          width: "500px",
-          height: "500px",
+          width: "min(500px, 80vw)",
+          height: "min(500px, 80vw)",
           background: "radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%)",
           bottom: "-50px",
           right: "-50px",
@@ -220,8 +220,8 @@ export default function Hero() {
       <div
         className="hero-orb"
         style={{
-          width: "300px",
-          height: "300px",
+          width: "min(300px, 60vw)",
+          height: "min(300px, 60vw)",
           background: "radial-gradient(circle, rgba(236,72,153,0.06) 0%, transparent 70%)",
           top: "40%",
           left: "60%",
@@ -243,7 +243,7 @@ export default function Hero() {
       />
 
       {/* Floating Icons */}
-      {floatingIcons.map((item, i) => (
+      {floatingIconsData.map((item, i) => (
         <FloatingIcon key={i} item={item} index={i} />
       ))}
 
@@ -253,8 +253,9 @@ export default function Hero() {
           position: "relative",
           zIndex: 2,
           maxWidth: "1000px",
+          width: "100%",
           margin: "0 auto",
-          padding: "0 24px",
+          padding: "0 clamp(16px, 4vw, 24px)",
           textAlign: "center",
         }}
       >
@@ -263,7 +264,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2.4, duration: 0.6 }}
-          style={{ marginBottom: "32px" }}
+          style={{ marginBottom: "clamp(20px, 4vh, 32px)" }}
         >
           <span className="section-badge">
             <span
@@ -288,12 +289,13 @@ export default function Hero() {
           transition={{ delay: 2.55, duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
           style={{
             fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: "clamp(2.8rem, 8vw, 5.5rem)",
+            fontSize: "clamp(2rem, 7vw, 5.2rem)",
             fontWeight: 800,
-            lineHeight: 1.05,
-            letterSpacing: "-0.04em",
+            lineHeight: 1.1,
+            letterSpacing: "-0.03em",
             marginBottom: "16px",
             color: "#f1f5f9",
+            wordBreak: "break-word",
           }}
         >
           Hi, I'm{" "}
@@ -303,6 +305,7 @@ export default function Hero() {
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
+              display: "inline-block",
             }}
           >
             Abdul Rehman
@@ -316,19 +319,20 @@ export default function Hero() {
           transition={{ delay: 2.7, duration: 0.6 }}
           style={{
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: "clamp(1rem, 2.5vw, 1.4rem)",
+            fontSize: "clamp(0.88rem, 2.5vw, 1.35rem)",
             fontWeight: 500,
             color: "rgba(167,139,250,0.9)",
-            marginBottom: "28px",
-            minHeight: "2em",
+            marginBottom: "clamp(20px, 3vh, 28px)",
+            minHeight: "1.8em",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             gap: "4px",
+            flexWrap: "wrap",
           }}
         >
           <span style={{ color: "rgba(56,189,248,0.6)" }}>{"// "}</span>
-          {displayText}
+          <span>{displayText}</span>
           <span
             style={{
               display: "inline-block",
@@ -347,12 +351,13 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2.85, duration: 0.6 }}
           style={{
-            fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
-            color: "rgba(148,163,184,0.8)",
-            lineHeight: 1.8,
+            fontSize: "clamp(0.9rem, 2vw, 1.08rem)",
+            color: "rgba(148,163,184,0.85)",
+            lineHeight: 1.75,
             maxWidth: "680px",
-            margin: "0 auto 48px",
+            margin: "0 auto clamp(28px, 5vh, 48px)",
             fontWeight: 400,
+            padding: "0 8px",
           }}
         >
           Passionate Flutter Developer with{" "}
@@ -370,50 +375,55 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 3.0, duration: 0.6 }}
+          className="hero-cta-group"
           style={{
             display: "flex",
-            gap: "16px",
+            gap: "12px",
             justifyContent: "center",
             flexWrap: "wrap",
-            marginBottom: "64px",
+            marginBottom: "clamp(36px, 6vh, 64px)",
           }}
         >
           <motion.button
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.98 }}
+            whileHover={{ scale: 1.04, y: -2 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => scrollToSection("projects")}
+            className="hero-cta-btn"
             style={{
-              padding: "14px 32px",
+              padding: "13px clamp(20px, 4vw, 32px)",
               background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
               border: "1px solid rgba(139,92,246,0.4)",
               borderRadius: "12px",
               color: "white",
-              fontSize: "0.95rem",
+              fontSize: "0.92rem",
               fontWeight: 600,
               fontFamily: "'Space Grotesk', sans-serif",
               cursor: "pointer",
               boxShadow: "0 0 30px rgba(139,92,246,0.3)",
               letterSpacing: "0.02em",
+              whiteSpace: "nowrap",
             }}
           >
             View My Work 🚀
           </motion.button>
 
           <motion.button
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.98 }}
+            whileHover={{ scale: 1.04, y: -2 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => scrollToSection("contact")}
+            className="hero-cta-btn"
             style={{
-              padding: "14px 32px",
+              padding: "13px clamp(20px, 4vw, 32px)",
               background: "transparent",
               border: "1px solid rgba(139,92,246,0.35)",
               borderRadius: "12px",
               color: "#a78bfa",
-              fontSize: "0.95rem",
+              fontSize: "0.92rem",
               fontWeight: 600,
               fontFamily: "'Space Grotesk', sans-serif",
               cursor: "pointer",
               letterSpacing: "0.02em",
+              whiteSpace: "nowrap",
             }}
           >
             Contact Me
@@ -423,21 +433,23 @@ export default function Hero() {
             href="https://github.com/rehman1783"
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.98 }}
+            whileHover={{ scale: 1.04, y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            className="hero-cta-btn"
             style={{
-              padding: "14px 32px",
+              padding: "13px clamp(20px, 4vw, 32px)",
               background: "rgba(255,255,255,0.04)",
               border: "1px solid rgba(255,255,255,0.08)",
               borderRadius: "12px",
               color: "#e2e8f0",
-              fontSize: "0.95rem",
+              fontSize: "0.92rem",
               fontWeight: 600,
               fontFamily: "'Space Grotesk', sans-serif",
               cursor: "pointer",
               textDecoration: "none",
               display: "inline-block",
               letterSpacing: "0.02em",
+              whiteSpace: "nowrap",
             }}
           >
             GitHub ⭐
@@ -451,9 +463,10 @@ export default function Hero() {
           transition={{ delay: 3.15, duration: 0.6 }}
           style={{
             display: "flex",
-            gap: "12px",
+            gap: "10px",
             justifyContent: "center",
             flexWrap: "wrap",
+            width: "100%",
           }}
         >
           {[
@@ -478,8 +491,8 @@ export default function Hero() {
           ].map((item) => (
             <motion.button
               key={item.type}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => {
                 if (item.type !== "location") {
                   copyToClipboard(item.value, item.type);
@@ -489,19 +502,28 @@ export default function Hero() {
                 display: "flex",
                 alignItems: "center",
                 gap: "8px",
-                padding: "10px 18px",
+                padding: "8px clamp(12px, 3vw, 16px)",
                 background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.06)",
+                border: "1px solid rgba(255,255,255,0.08)",
                 borderRadius: "100px",
-                color: "rgba(148,163,184,0.7)",
-                fontSize: "0.8rem",
+                color: "rgba(148,163,184,0.8)",
+                fontSize: "clamp(0.72rem, 2vw, 0.8rem)",
                 fontFamily: "'Space Grotesk', sans-serif",
                 cursor: item.type !== "location" ? "pointer" : "default",
                 transition: "all 0.25s ease",
+                maxWidth: "100%",
               }}
             >
               <span>{item.icon}</span>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.75rem" }}>
+              <span
+                style={{
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: "clamp(0.7rem, 2vw, 0.75rem)",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                }}
+              >
                 {copied === item.type ? "✅ Copied!" : item.value}
               </span>
             </motion.button>
@@ -514,7 +536,7 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 3.5, duration: 0.5 }}
           style={{
-            marginTop: "80px",
+            marginTop: "clamp(48px, 8vh, 80px)",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -523,7 +545,7 @@ export default function Hero() {
         >
           <p
             style={{
-              fontSize: "0.7rem",
+              fontSize: "0.68rem",
               fontFamily: "'JetBrains Mono', monospace",
               color: "rgba(148,163,184,0.4)",
               letterSpacing: "0.15em",
@@ -536,20 +558,20 @@ export default function Hero() {
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
             style={{
-              width: "24px",
-              height: "40px",
+              width: "22px",
+              height: "36px",
               border: "1.5px solid rgba(139,92,246,0.3)",
               borderRadius: "100px",
               display: "flex",
               alignItems: "flex-start",
               justifyContent: "center",
-              padding: "6px",
+              padding: "5px",
             }}
           >
             <div
               style={{
                 width: "4px",
-                height: "8px",
+                height: "7px",
                 background: "rgba(139,92,246,0.6)",
                 borderRadius: "100px",
               }}
@@ -567,7 +589,23 @@ export default function Hero() {
           0%, 100% { box-shadow: 0 0 6px #4ade80; }
           50% { box-shadow: 0 0 12px #4ade80, 0 0 20px rgba(74,222,128,0.3); }
         }
+        @media (max-width: 768px) {
+          .hero-floating-icon {
+            display: none !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .hero-cta-group {
+            flex-direction: column;
+            width: 100%;
+          }
+          .hero-cta-btn {
+            width: 100%;
+            text-align: center;
+          }
+        }
       `}</style>
     </section>
   );
 }
+

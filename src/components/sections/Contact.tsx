@@ -80,30 +80,30 @@ export default function Contact() {
       <div style={{ maxWidth: "1280px", margin: "0 auto", position: "relative", zIndex: 1 }}>
         <motion.div variants={staggerContainer} initial="hidden" animate={inView ? "visible" : "hidden"}>
           {/* Header */}
-          <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "80px" }}>
-            <span className="section-badge" style={{ marginBottom: "20px", display: "inline-flex" }}>📩 Contact</span>
-            <h2 className="section-title" style={{ color: "#f1f5f9", marginBottom: "16px", display: "block" }}>
+          <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "clamp(40px, 6vw, 72px)" }}>
+            <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>📩 Contact</span>
+            <h2 className="section-title" style={{ color: "#f1f5f9", marginBottom: "14px", display: "block" }}>
               Let's <span className="gradient-text">Connect</span>
             </h2>
-            <p style={{ color: "rgba(148,163,184,0.7)", fontSize: "1rem", maxWidth: "480px", margin: "0 auto" }}>
+            <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "clamp(0.9rem, 2vw, 1rem)", maxWidth: "480px", margin: "0 auto" }}>
               Ready to start your project? I'd love to hear from you.
             </p>
           </motion.div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: "48px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "clamp(24px, 5vw, 48px)" }}>
             {/* Left: Contact Info */}
             <motion.div variants={fadeInUp}>
-              <div style={{ marginBottom: "32px" }}>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.4rem", fontWeight: 700, color: "#f1f5f9", marginBottom: "12px" }}>
+              <div style={{ marginBottom: "clamp(20px, 3.5vw, 32px)" }}>
+                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.2rem, 3vw, 1.4rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "10px" }}>
                   Get In Touch
                 </h3>
-                <p style={{ color: "rgba(148,163,184,0.7)", lineHeight: 1.8, fontSize: "0.95rem" }}>
+                <p style={{ color: "rgba(148,163,184,0.75)", lineHeight: 1.8, fontSize: "clamp(0.88rem, 2vw, 0.95rem)" }}>
                   Whether you have a project in mind, want to collaborate, or just want to say hello — my inbox is always open.
                 </p>
               </div>
 
               {/* Contact Methods */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginBottom: "40px" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "clamp(24px, 4vw, 40px)" }}>
                 {contactMethods.map((method) => (
                   <motion.div
                     key={method.type}
@@ -111,8 +111,8 @@ export default function Contact() {
                     style={{
                       display: "flex",
                       alignItems: "center",
-                      gap: "16px",
-                      padding: "16px 20px",
+                      gap: "clamp(12px, 2.5vw, 16px)",
+                      padding: "clamp(12px, 2.5vw, 16px) clamp(14px, 3vw, 20px)",
                       background: "rgba(10,10,20,0.6)",
                       backdropFilter: "blur(20px)",
                       border: "1px solid rgba(139,92,246,0.1)",
@@ -128,25 +128,25 @@ export default function Contact() {
                   >
                     <div
                       style={{
-                        width: "44px",
-                        height: "44px",
+                        width: "40px",
+                        height: "40px",
                         borderRadius: "12px",
                         background: `${method.color}15`,
                         border: `1px solid ${method.color}30`,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        fontSize: "1.2rem",
+                        fontSize: "1.15rem",
                         flexShrink: 0,
                       }}
                     >
                       {method.icon}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.4)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "3px" }}>
+                      <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.4)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "2px" }}>
                         {method.label}
                       </p>
-                      <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "0.88rem", fontWeight: 500, color: "#e2e8f0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.82rem, 2vw, 0.88rem)", fontWeight: 500, color: "#e2e8f0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {(method.type === "email" && copied === "email") ||
                          (method.type === "phone" && copied === "phone")
                           ? "✅ Copied!"
@@ -154,12 +154,12 @@ export default function Contact() {
                       </p>
                     </div>
                     {(method.type === "email" || method.type === "phone") && (
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.3)", flexShrink: 0 }}>
+                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.35)", flexShrink: 0 }}>
                         {copied === method.type ? "✅" : "Copy"}
                       </span>
                     )}
                     {(method.type === "github" || method.type === "location") && (
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.3)", flexShrink: 0 }}>
+                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.35)", flexShrink: 0 }}>
                         {method.type === "github" ? "↗" : "📍"}
                       </span>
                     )}
@@ -170,7 +170,7 @@ export default function Contact() {
               {/* Availability badge */}
               <div
                 style={{
-                  padding: "20px 24px",
+                  padding: "clamp(16px, 3vw, 20px) clamp(16px, 3.5vw, 24px)",
                   background: "rgba(74,222,128,0.06)",
                   border: "1px solid rgba(74,222,128,0.2)",
                   borderRadius: "14px",
@@ -191,10 +191,10 @@ export default function Contact() {
                   }}
                 />
                 <div>
-                  <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "0.88rem", fontWeight: 600, color: "#4ade80", marginBottom: "2px" }}>
+                  <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.82rem, 2vw, 0.88rem)", fontWeight: 600, color: "#4ade80", marginBottom: "2px" }}>
                     Available for New Projects
                   </p>
-                  <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.75rem", color: "rgba(148,163,184,0.5)" }}>
+                  <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "rgba(148,163,184,0.5)" }}>
                     Response time: within 24 hours
                   </p>
                 </div>
@@ -205,11 +205,11 @@ export default function Contact() {
             <motion.div variants={fadeInUp}>
               <div
                 className="glass-card"
-                style={{ borderRadius: "20px", padding: "40px", position: "relative", overflow: "hidden" }}
+                style={{ borderRadius: "20px", padding: "clamp(20px, 4vw, 40px)", position: "relative", overflow: "hidden" }}
               >
                 <div style={{ position: "absolute", width: "200px", height: "200px", borderRadius: "50%", background: "radial-gradient(circle, rgba(139,92,246,0.08) 0%, transparent 70%)", top: "-60px", right: "-60px", pointerEvents: "none" }} />
 
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.2rem", fontWeight: 700, color: "#f1f5f9", marginBottom: "32px" }}>
+                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.1rem, 2.5vw, 1.2rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "clamp(20px, 3.5vw, 32px)" }}>
                   Send a Message
                 </h3>
 
@@ -228,10 +228,10 @@ export default function Contact() {
                     </p>
                   </motion.div>
                 ) : (
-                  <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+                  <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))", gap: "16px" }}>
                       <div>
-                        <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "8px" }}>
+                        <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px" }}>
                           Name *
                         </label>
                         <input
@@ -244,7 +244,7 @@ export default function Contact() {
                         />
                       </div>
                       <div>
-                        <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "8px" }}>
+                        <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px" }}>
                           Email *
                         </label>
                         <input
@@ -259,7 +259,7 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "8px" }}>
+                      <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px" }}>
                         Subject
                       </label>
                       <input
@@ -272,7 +272,7 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "8px" }}>
+                      <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px" }}>
                         Message *
                       </label>
                       <textarea
@@ -341,3 +341,4 @@ export default function Contact() {
     </section>
   );
 }
+

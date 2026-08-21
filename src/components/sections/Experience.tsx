@@ -3,6 +3,17 @@ import { useInView } from "react-intersection-observer";
 import { experience, achievements } from "../../data/portfolio";
 import { fadeInUp, staggerContainer } from "../../utils/animations";
 import { useEffect, useState } from "react";
+import { 
+  Briefcase, 
+  Award, 
+  CheckCircle2, 
+  Smartphone, 
+  Sparkles, 
+  Calendar, 
+  Mail,
+  ChevronRight,
+  TrendingUp
+} from "lucide-react";
 
 function AnimatedCounter({ value, suffix, inView }: { value: number; suffix: string; inView: boolean }) {
   const [count, setCount] = useState(0);
@@ -10,7 +21,7 @@ function AnimatedCounter({ value, suffix, inView }: { value: number; suffix: str
   useEffect(() => {
     if (!inView) return;
     let start = 0;
-    const duration = 2000;
+    const duration = 1800;
     const step = Math.max(1, Math.ceil(value / (duration / 16)));
     const timer = setInterval(() => {
       start += step;
@@ -27,9 +38,11 @@ function AnimatedCounter({ value, suffix, inView }: { value: number; suffix: str
   return <span>{count}{suffix}</span>;
 }
 
+const achievementIcons = [Award, Smartphone, TrendingUp, CheckCircle2];
+
 export default function Experience() {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
-  const [counterRef, counterInView] = useInView({ threshold: 0.3, triggerOnce: true });
+  const [counterRef, counterInView] = useInView({ threshold: 0.25, triggerOnce: true });
 
   return (
     <section id="experience" ref={ref} className="section-padding" style={{ position: "relative" }}>
@@ -51,93 +64,107 @@ export default function Experience() {
           {/* Header */}
           <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "clamp(40px, 6vw, 72px)" }}>
             <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>
-              💼 Experience
+              <Briefcase size={14} />
+              <span>Career History</span>
             </span>
-            <h2 className="section-title" style={{ color: "#f1f5f9", marginBottom: "14px", display: "block" }}>
-              Professional <span className="gradient-text">Journey</span>
+            <h2 className="section-title" style={{ marginBottom: "14px", display: "block" }}>
+              Work & <span className="gradient-text">Experience</span>
             </h2>
-            <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "clamp(0.9rem, 2vw, 1rem)", maxWidth: "480px", margin: "0 auto" }}>
-              Building impactful applications with dedication and passion
+            <p style={{ color: "#cbd5e1", fontSize: "clamp(0.92rem, 2vw, 1.02rem)", maxWidth: "520px", margin: "0 auto" }}>
+              Track record of delivering production cross-platform applications and high-impact engineering solutions
             </p>
           </motion.div>
 
-          {/* Achievements */}
+          {/* Metric Stats Cards */}
           <motion.div
             variants={fadeInUp}
             ref={counterRef}
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 140px), 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 160px), 1fr))",
               gap: "clamp(12px, 2.5vw, 24px)",
-              marginBottom: "clamp(48px, 8vw, 80px)",
+              marginBottom: "clamp(48px, 8vw, 72px)",
             }}
           >
-            {achievements.map((ach, i) => (
-              <motion.div
-                key={ach.label}
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-                transition={{ delay: i * 0.1 + 0.3, duration: 0.6, ease: "easeOut" }}
-                style={{
-                  position: "relative",
-                  textAlign: "center",
-                  padding: "clamp(24px, 4vw, 40px) clamp(12px, 2.5vw, 24px)",
-                  background: "rgba(10,10,20,0.6)",
-                  backdropFilter: "blur(20px)",
-                  border: "1px solid rgba(139,92,246,0.12)",
-                  borderRadius: "20px",
-                  overflow: "hidden",
-                  transition: "all 0.4s ease",
-                }}
-                whileHover={{ y: -6, borderColor: "rgba(139,92,246,0.3)", boxShadow: "0 20px 60px rgba(139,92,246,0.15)" }}
-              >
-                {/* Spinning gradient ring */}
-                <div style={{ position: "absolute", inset: 0, borderRadius: "20px", background: "conic-gradient(transparent 0deg, rgba(139,92,246,0.08) 60deg, transparent 120deg)", animation: "spin-slow 8s linear infinite", pointerEvents: "none" }} />
-
-                <div style={{ fontSize: "clamp(1.6rem, 3.5vw, 2rem)", marginBottom: "10px" }}>{ach.icon}</div>
-                <div
+            {achievements.map((ach, i) => {
+              const Icon = achievementIcons[i % achievementIcons.length];
+              return (
+                <motion.div
+                  key={ach.label}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                  transition={{ delay: i * 0.08 + 0.2, duration: 0.5, ease: "easeOut" }}
+                  className="glass-card"
                   style={{
-                    fontFamily: "'Space Grotesk', sans-serif",
-                    fontSize: "clamp(1.75rem, 4.5vw, 2.8rem)",
-                    fontWeight: 800,
-                    background: "linear-gradient(135deg, #a78bfa, #38bdf8)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                    lineHeight: 1,
-                    marginBottom: "8px",
+                    position: "relative",
+                    textAlign: "center",
+                    padding: "clamp(24px, 4vw, 36px) clamp(14px, 2.5vw, 20px)",
+                    borderRadius: "20px",
+                    overflow: "hidden",
                   }}
+                  whileHover={{ y: -4, borderColor: "rgba(139,92,246,0.35)" }}
                 >
-                  <AnimatedCounter value={ach.value} suffix={ach.suffix} inView={counterInView} />
-                </div>
-                <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "clamp(0.75rem, 1.8vw, 0.85rem)", fontWeight: 500 }}>
-                  {ach.label}
-                </p>
-              </motion.div>
-            ))}
+                  <div
+                    style={{
+                      width: "44px",
+                      height: "44px",
+                      borderRadius: "12px",
+                      background: "rgba(139,92,246,0.1)",
+                      border: "1px solid rgba(139,92,246,0.2)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      margin: "0 auto 14px",
+                      color: "#c4b5fd",
+                    }}
+                  >
+                    <Icon size={20} />
+                  </div>
+                  
+                  <div
+                    style={{
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontSize: "clamp(1.8rem, 4.5vw, 2.6rem)",
+                      fontWeight: 800,
+                      background: "linear-gradient(135deg, #c4b5fd, #38bdf8)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                      lineHeight: 1,
+                      marginBottom: "8px",
+                    }}
+                  >
+                    <AnimatedCounter value={ach.value} suffix={ach.suffix} inView={counterInView} />
+                  </div>
+                  <p style={{ color: "#f8fafc", fontSize: "clamp(0.82rem, 1.8vw, 0.9rem)", fontWeight: 600, marginBottom: "4px" }}>
+                    {ach.label}
+                  </p>
+                  <p style={{ color: "#94a3b8", fontSize: "0.74rem", lineHeight: 1.4 }}>
+                    {ach.description}
+                  </p>
+                </motion.div>
+              );
+            })}
           </motion.div>
 
           {/* Timeline */}
           <motion.div variants={fadeInUp} style={{ position: "relative" }}>
-            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.2rem, 3vw, 1.5rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "clamp(24px, 4vw, 40px)", textAlign: "center" }}>
-              Work Experience
-            </h3>
-            <div className="timeline-wrapper" style={{ position: "relative", paddingLeft: "clamp(36px, 6vw, 60px)", maxWidth: "800px", margin: "0 auto" }}>
+            <div className="timeline-wrapper" style={{ position: "relative", paddingLeft: "clamp(36px, 6vw, 60px)", maxWidth: "880px", margin: "0 auto" }}>
               {/* Timeline line */}
               <div className="timeline-line" style={{ left: "clamp(15px, 2.5vw, 20px)" }} />
 
-              {/* Timeline item */}
+              {/* Main Role Item */}
               <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-                transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" }}
+                initial={{ opacity: 0, x: -24 }}
+                animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -24 }}
+                transition={{ delay: 0.35, duration: 0.6, ease: "easeOut" }}
               >
-                {/* Dot */}
-                <div className="timeline-dot" style={{ position: "absolute", left: 0, top: 0, width: "clamp(32px, 4vw, 40px)", height: "clamp(32px, 4vw, 40px)" }}>
-                  <span style={{ fontSize: "clamp(0.85rem, 2vw, 1rem)" }}>💼</span>
+                {/* Timeline Node */}
+                <div className="timeline-dot" style={{ position: "absolute", left: 0, top: 0, width: "clamp(32px, 4vw, 40px)", height: "clamp(32px, 4vw, 40px)", background: "rgba(139,92,246,0.15)", border: "1px solid rgba(139,92,246,0.4)" }}>
+                  <Briefcase size={16} style={{ color: "#c4b5fd" }} />
                 </div>
 
-                {/* Card */}
+                {/* Main Experience Card */}
                 <div
                   className="glass-card"
                   style={{
@@ -146,121 +173,106 @@ export default function Experience() {
                     marginBottom: "32px",
                   }}
                 >
-                  {/* Header */}
+                  {/* Role Header */}
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "12px", marginBottom: "20px" }}>
                     <div>
-                      <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.1rem, 2.5vw, 1.3rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "4px" }}>
+                      <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.15rem, 2.5vw, 1.35rem)", fontWeight: 700, color: "#f8fafc", marginBottom: "4px" }}>
                         {experience.title}
-                      </h4>
-                      <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.78rem", color: "#a78bfa" }}>
-                        {experience.period}
+                      </h3>
+                      <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.8rem", color: "#a78bfa", display: "flex", alignItems: "center", gap: "6px" }}>
+                        <Calendar size={13} />
+                        <span>{experience.period}</span>
                       </p>
                     </div>
                     <span
                       style={{
                         padding: "5px 14px",
-                        background: "rgba(74,222,128,0.1)",
-                        border: "1px solid rgba(74,222,128,0.25)",
+                        background: "rgba(74, 222, 128, 0.1)",
+                        border: "1px solid rgba(74, 222, 128, 0.25)",
                         borderRadius: "100px",
-                        fontSize: "0.72rem",
+                        fontSize: "0.74rem",
                         fontWeight: 600,
                         color: "#4ade80",
                         fontFamily: "'JetBrains Mono', monospace",
                         whiteSpace: "nowrap",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "6px",
                       }}
                     >
-                      ● Current
+                      <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#4ade80" }} />
+                      Active Position
                     </span>
                   </div>
 
-                  {/* Responsibilities */}
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: "10px" }}>
-                    {experience.responsibilities.map((resp, i) => (
+                  {/* Highlights / Responsibilities */}
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "10px" }}>
+                    {experience.highlights.map((item, i) => (
                       <motion.div
                         key={i}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
-                        transition={{ delay: 0.5 + i * 0.05, duration: 0.4, ease: "easeOut" }}
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -8 }}
+                        transition={{ delay: 0.4 + i * 0.04, duration: 0.35, ease: "easeOut" }}
                         style={{
                           display: "flex",
                           alignItems: "flex-start",
                           gap: "10px",
-                          padding: "10px 14px",
-                          background: "rgba(139,92,246,0.04)",
-                          border: "1px solid rgba(139,92,246,0.08)",
-                          borderRadius: "10px",
+                          padding: "12px 14px",
+                          background: "rgba(255, 255, 255, 0.02)",
+                          border: "1px solid rgba(255, 255, 255, 0.06)",
+                          borderRadius: "12px",
                         }}
                       >
-                        <span style={{ color: "#a78bfa", fontSize: "0.9rem", lineHeight: "1.5", flexShrink: 0, marginTop: "1px" }}>▹</span>
-                        <span style={{ color: "rgba(148,163,184,0.85)", fontSize: "0.84rem", lineHeight: 1.5 }}>{resp}</span>
+                        <ChevronRight size={15} style={{ color: "#38bdf8", flexShrink: 0, marginTop: "2px" }} />
+                        <span style={{ color: "#cbd5e1", fontSize: "0.85rem", lineHeight: 1.55 }}>{item}</span>
                       </motion.div>
                     ))}
                   </div>
                 </div>
               </motion.div>
 
-              {/* Future item placeholder */}
+              {/* Opportunity Callout Banner */}
               <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-                transition={{ delay: 0.7, duration: 0.7, ease: "easeOut" }}
+                initial={{ opacity: 0, x: -24 }}
+                animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -24 }}
+                transition={{ delay: 0.6, duration: 0.6, ease: "easeOut" }}
                 style={{ position: "relative" }}
               >
                 <div style={{ position: "absolute", left: "calc(-1 * clamp(36px, 6vw, 60px))", top: "16px" }}>
-                  <div style={{ width: "clamp(32px, 4vw, 40px)", height: "clamp(32px, 4vw, 40px)", borderRadius: "50%", background: "rgba(56,189,248,0.1)", border: "1px solid rgba(56,189,248,0.2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.95rem" }}>
-                    🚀
+                  <div style={{ width: "clamp(32px, 4vw, 40px)", height: "clamp(32px, 4vw, 40px)", borderRadius: "50%", background: "rgba(56,189,248,0.15)", border: "1px solid rgba(56,189,248,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#38bdf8" }}>
+                    <Sparkles size={16} />
                   </div>
                 </div>
                 <div
                   className="glass-card"
                   style={{
                     borderRadius: "16px",
-                    padding: "clamp(18px, 3vw, 24px) clamp(18px, 3.5vw, 32px)",
+                    padding: "clamp(18px, 3vw, 24px) clamp(18px, 3.5vw, 28px)",
                     display: "flex",
                     alignItems: "center",
                     gap: "16px",
                     flexWrap: "wrap",
                   }}
                 >
-                  <div
-                    style={{
-                      width: "44px",
-                      height: "44px",
-                      borderRadius: "12px",
-                      background: "linear-gradient(135deg, rgba(56,189,248,0.2), rgba(139,92,246,0.2))",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: "1.3rem",
-                      flexShrink: 0,
-                    }}
-                  >
-                    🔮
-                  </div>
-                  <div style={{ flex: 1, minWidth: "180px" }}>
-                    <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "0.95rem", fontWeight: 700, color: "#e2e8f0", marginBottom: "3px" }}>
-                      Open to New Opportunities
+                  <div style={{ flex: 1, minWidth: "200px" }}>
+                    <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "0.98rem", fontWeight: 700, color: "#f8fafc", marginBottom: "3px" }}>
+                      Available for High-Impact Projects & Teams
                     </h4>
-                    <p style={{ color: "rgba(148,163,184,0.65)", fontSize: "0.82rem" }}>
-                      Looking for exciting Flutter projects and collaborations
+                    <p style={{ color: "#94a3b8", fontSize: "0.83rem" }}>
+                      Open to senior contract, freelance, and full-time remote mobile engineering roles.
                     </p>
                   </div>
                   <a
                     href="mailto:abdulrehman78ali@gmail.com"
+                    className="btn-primary"
                     style={{
-                      marginLeft: "auto",
-                      padding: "8px 18px",
-                      background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
-                      borderRadius: "10px",
-                      color: "white",
-                      fontSize: "0.84rem",
-                      fontWeight: 600,
-                      textDecoration: "none",
+                      padding: "10px 20px",
+                      fontSize: "0.85rem",
                       whiteSpace: "nowrap",
-                      flexShrink: 0,
                     }}
                   >
-                    Hire Me
+                    <Mail size={14} />
+                    <span>Initiate Contact</span>
                   </a>
                 </div>
               </motion.div>

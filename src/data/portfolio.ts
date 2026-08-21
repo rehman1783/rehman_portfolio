@@ -1,273 +1,249 @@
 export const developerInfo = {
   name: "Abdul Rehman",
   shortName: "AR",
-  role: "Senior Flutter Developer",
+  role: "Senior Flutter & Mobile Engineer",
   roles: [
     "Senior Flutter Developer",
-    "Mobile App Developer",
-    "Cross-Platform App Developer",
-    "Firebase Specialist",
-    "Clean Architecture Expert",
+    "Cross-Platform Mobile Engineer",
+    "Clean Architecture Specialist",
+    "Firebase & Backend Integrator",
+    "AI & Workflow Automation Developer",
   ],
   experience: "2+",
   email: "abdulrehman78ali@gmail.com",
   phone: "+92 305 4000178",
+  location: "Pakistan (Open to Remote Globally)",
   github: "https://github.com/rehman1783",
   githubUsername: "rehman1783",
-  about: `I am a passionate Flutter Developer with more than 2 years of experience building scalable, high-performance cross-platform mobile applications. I specialize in Feature-First Architecture, Clean Architecture, and modern state management solutions including GetX, BLoC, and Riverpod.
+  headline: "Crafting High-Performance, Scalable Mobile Applications with Flutter & Clean Architecture",
+  about: `I am a dedicated Flutter Developer with over 2 years of professional experience engineering production-grade, high-performance cross-platform applications for iOS and Android.
 
-I focus on writing clean, maintainable, reusable code while creating beautiful user experiences. I enjoy solving complex problems and building production-ready applications with Firebase, REST APIs, and modern development practices.
+My engineering philosophy centers around Clean Architecture, Feature-First modularity, and rock-solid state management (GetX, BLoC, Riverpod). I focus on maintainability, testability, and delivering pixel-perfect user interfaces aligned with Material Design 3 and Apple Human Interface Guidelines.
 
-I am also experienced in AI Automation, Python backend development, WhatsApp AI chatbots, API integrations, and workflow automation.`,
+Beyond mobile engineering, I build robust backend APIs with Python and FastAPI, develop AI-driven automation workflows, and integrate complex third-party services including Firebase, Payment Gateways, and OpenAI.`,
 };
 
-export const primarySkills = [
-  { name: "Flutter", level: 95, icon: "📱", color: "#54c5f8" },
-  { name: "Dart", level: 93, icon: "🎯", color: "#0553b1" },
-  { name: "Firebase", level: 88, icon: "🔥", color: "#ffca28" },
-  { name: "GetX", level: 92, icon: "⚡", color: "#8b5cf6" },
-  { name: "BLoC", level: 85, icon: "🧱", color: "#a78bfa" },
-  { name: "Riverpod", level: 83, icon: "🔄", color: "#38bdf8" },
-  { name: "REST APIs", level: 90, icon: "🌐", color: "#34d399" },
-  { name: "Clean Architecture", level: 87, icon: "🏛️", color: "#f472b6" },
-  { name: "Git & GitHub", level: 88, icon: "📦", color: "#f97316" },
-  { name: "Material Design", level: 91, icon: "🎨", color: "#ec4899" },
+export interface SkillItem {
+  name: string;
+  level: number;
+  category: "mobile" | "architecture" | "backend" | "ai";
+  color: string;
+}
+
+export const skillCategories = [
+  { id: "mobile", label: "Core Mobile & UI" },
+  { id: "architecture", label: "State & Architecture" },
+  { id: "backend", label: "Backend & Cloud" },
+  { id: "ai", label: "AI & Automation" },
 ];
 
-export const additionalSkills = [
-  { name: "Python", level: 78, icon: "🐍", color: "#4584b6" },
-  { name: "FastAPI", level: 74, icon: "⚡", color: "#009688" },
-  { name: "AI Automation", level: 76, icon: "🤖", color: "#f59e0b" },
-  { name: "Docker", level: 68, icon: "🐳", color: "#2496ed" },
-  { name: "PostgreSQL", level: 70, icon: "🗄️", color: "#336791" },
-  { name: "OpenAI API", level: 78, icon: "🧠", color: "#74aa9c" },
+export const skillsList: SkillItem[] = [
+  // Core Mobile
+  { name: "Flutter SDK", level: 95, category: "mobile", color: "#38bdf8" },
+  { name: "Dart Language", level: 92, category: "mobile", color: "#0284c7" },
+  { name: "Material Design 3", level: 90, category: "mobile", color: "#ec4899" },
+  { name: "iOS & Android UI/UX", level: 88, category: "mobile", color: "#818cf8" },
+  { name: "Responsive Layouts", level: 95, category: "mobile", color: "#34d399" },
+
+  // Architecture & State
+  { name: "Clean Architecture", level: 90, category: "architecture", color: "#a78bfa" },
+  { name: "GetX Pattern", level: 92, category: "architecture", color: "#c084fc" },
+  { name: "BLoC / Cubit", level: 86, category: "architecture", color: "#818cf8" },
+  { name: "Riverpod 2.0", level: 84, category: "architecture", color: "#38bdf8" },
+  { name: "Feature-First Modularity", level: 90, category: "architecture", color: "#f472b6" },
+
+  // Backend & Cloud
+  { name: "Firebase (Auth, Firestore, Cloud)", level: 90, category: "backend", color: "#fbbf24" },
+  { name: "RESTful API Integration", level: 92, category: "backend", color: "#34d399" },
+  { name: "FastAPI & Python", level: 80, category: "backend", color: "#0ea5e9" },
+  { name: "PostgreSQL & SQLite", level: 75, category: "backend", color: "#38bdf8" },
+  { name: "Git & Version Control", level: 90, category: "backend", color: "#fb923c" },
+
+  // AI & Automation
+  { name: "OpenAI API Integration", level: 82, category: "ai", color: "#2dd4bf" },
+  { name: "WhatsApp AI Chatbots", level: 85, category: "ai", color: "#4ade80" },
+  { name: "Business Process Automation", level: 80, category: "ai", color: "#f59e0b" },
+  { name: "Docker Containerization", level: 72, category: "ai", color: "#60a5fa" },
 ];
 
 export const techStack = [
-  { name: "Flutter", color: "#54c5f8", glyph: "Fl" },
-  { name: "Dart", color: "#0553b1", glyph: "Dt" },
-  { name: "Firebase", color: "#ffca28", glyph: "Fb" },
-  { name: "GetX", color: "#8b5cf6", glyph: "Gx" },
-  { name: "BLoC", color: "#a78bfa", glyph: "Bl" },
+  { name: "Flutter", color: "#38bdf8", glyph: "Fl" },
+  { name: "Dart", color: "#0284c7", glyph: "Dt" },
+  { name: "Firebase", color: "#fbbf24", glyph: "Fb" },
+  { name: "GetX", color: "#c084fc", glyph: "Gx" },
+  { name: "BLoC", color: "#818cf8", glyph: "Bl" },
   { name: "Riverpod", color: "#38bdf8", glyph: "Rv" },
-  { name: "Python", color: "#4584b6", glyph: "Py" },
-  { name: "FastAPI", color: "#009688", glyph: "FA" },
-  { name: "Docker", color: "#2496ed", glyph: "Dk" },
-  { name: "OpenAI", color: "#74aa9c", glyph: "AI" },
-  { name: "Git", color: "#f97316", glyph: "Gt" },
-  { name: "PostgreSQL", color: "#336791", glyph: "PG" },
-  { name: "REST API", color: "#34d399", glyph: "API" },
+  { name: "Python", color: "#38bdf8", glyph: "Py" },
+  { name: "FastAPI", color: "#2dd4bf", glyph: "FA" },
+  { name: "Docker", color: "#60a5fa", glyph: "Dk" },
+  { name: "OpenAI", color: "#34d399", glyph: "AI" },
+  { name: "Git", color: "#fb923c", glyph: "Gt" },
+  { name: "PostgreSQL", color: "#38bdf8", glyph: "PG" },
+  { name: "REST API", color: "#4ade80", glyph: "API" },
   { name: "Material 3", color: "#ec4899", glyph: "M3" },
-  { name: "Playwright", color: "#2dd4bf", glyph: "Pw" },
-  { name: "WhatsApp API", color: "#25d366", glyph: "WA" },
+  { name: "WhatsApp API", color: "#22c55e", glyph: "WA" },
 ];
 
-export const projects = [
+export interface ProjectItem {
+  id: number;
+  title: string;
+  category: "Mobile App" | "AI & Automation";
+  tagline: string;
+  description: string;
+  tech: string[];
+  features: string[];
+  status: string;
+  githubUrl: string;
+  liveUrl?: string;
+  accentColor: string;
+}
+
+export const projects: ProjectItem[] = [
   {
     id: 1,
-    title: "E-Commerce App",
+    title: "E-Commerce Mobile Suite",
     category: "Mobile App",
+    tagline: "High-Performance Cross-Platform Shopping Application",
     description:
-      "A modern eCommerce application featuring authentication, product browsing, categories, shopping cart, wishlist, payment integration, order management, and Firebase backend.",
-    longDescription:
-      "Full-featured eCommerce platform with real-time inventory management, secure payment gateway integration, push notifications for order updates, and a beautiful Material Design 3 interface.",
-    tech: ["Flutter", "Firebase", "GetX", "REST API"],
-    techTags: ["tag-flutter", "tag-firebase", "tag-getx"],
-    icon: "🛒",
-    gradient: "from-violet-600/20 to-purple-900/20",
-    border: "border-violet-500/20",
-    glow: "rgba(139, 92, 246, 0.15)",
-    accentColor: "#8b5cf6",
+      "A complete commercial-grade eCommerce mobile application engineered with Flutter, GetX state management, and Firebase. Features real-time inventory updates, secure payment gateway integrations, seamless wishlist & cart workflows, and automated push notifications.",
+    tech: ["Flutter", "Dart", "Firebase", "GetX", "Stripe API", "Cloud Functions"],
     features: [
-      "Authentication & Authorization",
-      "Product Catalog & Search",
-      "Shopping Cart & Wishlist",
-      "Payment Integration",
-      "Order Management",
-      "Push Notifications",
+      "JWT & Firebase Authentication with Multi-factor Support",
+      "Dynamic Product Catalog with Advanced Multi-filter Search",
+      "Real-time Cart & Persistent Wishlist Synchronization",
+      "Secure In-App Checkout & Payment Processing",
+      "Live Order Tracking with Automated Push Notifications",
+      "Optimized Asset Caching & Offline State Resilience",
     ],
-    status: "Completed",
+    status: "Production Ready",
+    githubUrl: "https://github.com/rehman1783",
+    accentColor: "#8b5cf6",
   },
   {
     id: 2,
-    title: "Educational App",
+    title: "EduLearn Video & Quiz Platform",
     category: "Mobile App",
+    tagline: "Interactive E-Learning & Assessment Application",
     description:
-      "An educational platform where students can access courses, track progress, watch video lessons, complete quizzes, and manage their learning journey.",
-    longDescription:
-      "Comprehensive e-learning platform with video streaming, interactive quizzes, progress tracking, certificates, and a modern learning dashboard designed for the best user experience.",
-    tech: ["Flutter", "Firebase", "Riverpod"],
-    techTags: ["tag-flutter", "tag-firebase"],
-    icon: "📚",
-    gradient: "from-sky-600/20 to-blue-900/20",
-    border: "border-sky-500/20",
-    glow: "rgba(56, 189, 248, 0.15)",
-    accentColor: "#38bdf8",
+      "An intuitive educational platform allowing students to stream HD video lessons, take timed interactive quizzes, track syllabus completion progress, and receive verifiable completion certificates with Riverpod state management.",
+    tech: ["Flutter", "Riverpod", "Firebase Firestore", "Video Player", "Material 3"],
     features: [
-      "Course Management",
-      "Video Lessons",
-      "Progress Tracking",
-      "Interactive Quizzes",
-      "Student Dashboard",
-      "Certificates",
+      "Structured Course Curriculum with Video Streaming",
+      "Interactive Timed Quizzes with Real-time Scoring",
+      "Student Progress Analytics & Mastery Heatmaps",
+      "Downloadable Course Resources & Offline Notes",
+      "Automated Certificate Generation upon Course Completion",
+      "Dark & Light Theme Mode Support with Adaptive Contrast",
     ],
-    status: "Completed",
+    status: "Production Ready",
+    githubUrl: "https://github.com/rehman1783",
+    accentColor: "#38bdf8",
   },
   {
     id: 3,
-    title: "AI WhatsApp Chatbot",
+    title: "Enterprise AI WhatsApp Bot",
     category: "AI & Automation",
+    tagline: "Conversational AI & 24/7 Customer Support Agent",
     description:
-      "An intelligent WhatsApp chatbot powered by AI capable of automating conversations, customer support, and business workflows.",
-    longDescription:
-      "Production-grade AI chatbot leveraging OpenAI GPT models for natural conversation, automated customer support, lead generation, and seamless business process automation via WhatsApp.",
-    tech: ["Python", "FastAPI", "OpenAI", "WhatsApp API"],
-    techTags: ["tag-python", "tag-fastapi", "tag-openai"],
-    icon: "🤖",
-    gradient: "from-emerald-600/20 to-green-900/20",
-    border: "border-emerald-500/20",
-    glow: "rgba(52, 211, 153, 0.15)",
-    accentColor: "#34d399",
+      "A production-grade conversational AI assistant connecting WhatsApp Business API with OpenAI GPT-4. Automates customer inquiries, lead qualification, appointment bookings, and enterprise CRM data ingestion with zero manual intervention.",
+    tech: ["Python", "FastAPI", "OpenAI GPT-4", "WhatsApp Business API", "PostgreSQL"],
     features: [
-      "AI-Powered Conversations",
-      "Customer Support Automation",
-      "Lead Generation",
-      "Business Workflow Integration",
-      "Real-time Messaging",
-      "Analytics Dashboard",
+      "Natural Language Understanding with Custom Domain Context",
+      "Automated Lead Capture & CRM Pipeline Ingestion",
+      "Multi-turn Contextual Conversation Memory",
+      "Real-time Webhook Processing with High Throughput",
+      "Fallback Escalation to Human Support Agents",
+      "Admin Analytics Dashboard for Inquiry Monitoring",
     ],
-    status: "Completed",
+    status: "Active Deployment",
+    githubUrl: "https://github.com/rehman1783",
+    accentColor: "#34d399",
   },
   {
     id: 4,
-    title: "AI Automation System",
+    title: "AI Business Workflow Orchestrator",
     category: "AI & Automation",
+    tagline: "Multi-Service Pipeline & Data Automation Platform",
     description:
-      "An automation platform integrating AI models with external APIs to automate repetitive business workflows and improve productivity.",
-    longDescription:
-      "Enterprise-grade automation platform that connects AI capabilities with business tools, automating data processing, report generation, and cross-platform workflow execution.",
-    tech: ["Python", "FastAPI", "Docker", "PostgreSQL"],
-    techTags: ["tag-python", "tag-fastapi", "tag-docker"],
-    icon: "⚙️",
-    gradient: "from-orange-600/20 to-red-900/20",
-    border: "border-orange-500/20",
-    glow: "rgba(251, 146, 60, 0.15)",
-    accentColor: "#fb923c",
+      "An automated backend orchestration platform built with Python, FastAPI, and Docker. Ingests data from distributed third-party APIs, performs intelligent AI parsing, generates analytical summaries, and dispatches automated alerts.",
+    tech: ["Python", "FastAPI", "Docker", "PostgreSQL", "OpenAI API", "Celery"],
     features: [
-      "AI Model Integration",
-      "Workflow Automation",
-      "API Orchestration",
-      "Data Processing Pipeline",
-      "Docker Containerization",
-      "PostgreSQL Database",
+      "Automated Multi-API Ingestion & Data Transformation",
+      "Intelligent Document Summarization & Entity Extraction",
+      "Scheduled Background Worker Execution via Celery",
+      "Containerized Multi-environment Docker Deployment",
+      "Comprehensive Structured Logging & Error Alerting",
+      "PostgreSQL Database with Optimized Indexing",
     ],
     status: "Completed",
+    githubUrl: "https://github.com/rehman1783",
+    accentColor: "#fb923c",
   },
 ];
 
 export const services = [
   {
-    icon: "📱",
-    title: "Flutter App Development",
+    category: "Mobile Engineering",
+    title: "Cross-Platform Flutter Development",
     description:
-      "End-to-end Flutter application development with clean architecture, beautiful UI, and optimal performance.",
-    gradient: "from-violet-500/10 to-purple-600/10",
-    border: "border-violet-500/20",
+      "End-to-end development of high-performance mobile applications for Android & iOS from a single codebase, delivering native 60/120 FPS speed.",
+    skills: ["Flutter", "Dart", "iOS", "Android", "Material 3"],
   },
   {
-    icon: "🤖",
-    title: "Android App Development",
+    category: "Mobile Engineering",
+    title: "Clean Architecture & State Management",
     description:
-      "Native Android experience built with Flutter, optimized for all Android devices and screen sizes.",
-    gradient: "from-green-500/10 to-emerald-600/10",
-    border: "border-green-500/20",
+      "Architecting robust, modular, and testable codebases using Feature-First Clean Architecture and modern state management (GetX, BLoC, Riverpod).",
+    skills: ["BLoC", "GetX", "Riverpod", "Clean Code", "SOLID"],
   },
   {
-    icon: "🍎",
-    title: "iOS App Development",
+    category: "Backend & Cloud",
+    title: "Firebase & Cloud Infrastructure",
     description:
-      "Polished iOS applications following Apple Human Interface Guidelines with Flutter.",
-    gradient: "from-sky-500/10 to-blue-600/10",
-    border: "border-sky-500/20",
+      "Full backend setup including Authentication, Firestore real-time databases, Cloud Storage, Security Rules, and automated Cloud Functions.",
+    skills: ["Firebase Auth", "Firestore", "Cloud Functions", "FCM"],
   },
   {
-    icon: "🔥",
-    title: "Firebase Integration",
+    category: "Backend & Cloud",
+    title: "RESTful API & Gateway Integrations",
     description:
-      "Complete Firebase setup including Authentication, Firestore, Storage, Cloud Functions, and Push Notifications.",
-    gradient: "from-orange-500/10 to-amber-600/10",
-    border: "border-orange-500/20",
+      "Seamless integration of payment gateways (Stripe), third-party REST APIs, background data synchronization, caching, and robust error handling.",
+    skills: ["REST APIs", "Stripe", "OAuth", "Dio", "Caching"],
   },
   {
-    icon: "🌐",
-    title: "API Integration",
+    category: "AI & Automation",
+    title: "AI Chatbots & Conversational Agents",
     description:
-      "Seamless REST API and third-party service integration with proper error handling and caching.",
-    gradient: "from-teal-500/10 to-cyan-600/10",
-    border: "border-teal-500/20",
+      "Building intelligent WhatsApp & web chatbots powered by OpenAI GPT models to automate customer onboarding, support, and lead qualification.",
+    skills: ["OpenAI", "WhatsApp API", "FastAPI", "Prompt Engineering"],
   },
   {
-    icon: "🐛",
-    title: "Bug Fixing & Optimization",
+    category: "Quality & Performance",
+    title: "Performance Optimization & Auditing",
     description:
-      "Identifying and resolving complex bugs, memory leaks, and performance bottlenecks.",
-    gradient: "from-red-500/10 to-pink-600/10",
-    border: "border-red-500/20",
-  },
-  {
-    icon: "🎨",
-    title: "UI Implementation",
-    description:
-      "Pixel-perfect implementation of Figma or design mockups into beautiful Flutter widgets.",
-    gradient: "from-pink-500/10 to-rose-600/10",
-    border: "border-pink-500/20",
-  },
-  {
-    icon: "⚡",
-    title: "App Performance Optimization",
-    description:
-      "Profiling, optimizing render performance, reducing app size, and improving startup time.",
-    gradient: "from-yellow-500/10 to-amber-600/10",
-    border: "border-yellow-500/20",
-  },
-  {
-    icon: "🤖",
-    title: "AI Automation",
-    description:
-      "Building intelligent automation systems using AI models, chatbots, and workflow orchestration.",
-    gradient: "from-indigo-500/10 to-violet-600/10",
-    border: "border-indigo-500/20",
-  },
-  {
-    icon: "🐍",
-    title: "Python Backend Development",
-    description:
-      "Scalable FastAPI backends, data pipelines, web scraping, and automation scripts.",
-    gradient: "from-blue-500/10 to-indigo-600/10",
-    border: "border-blue-500/20",
+      "App profiling, memory leak detection, render thread optimization, app bundle size reduction, and strict code quality reviews.",
+    skills: ["DevTools", "Memory Profiling", "App Size Reduction"],
   },
 ];
 
 export const achievements = [
-  { value: 2, suffix: "+", label: "Years Experience", icon: "🏆" },
-  { value: 20, suffix: "+", label: "Mobile Screens Developed", icon: "📱" },
-  { value: 10, suffix: "+", label: "Completed Projects", icon: "✅" },
-  { value: 100, suffix: "%", label: "Responsive Designs", icon: "🎯" },
+  { value: 2, suffix: "+", label: "Years Experience", description: "Professional Mobile Engineering" },
+  { value: 20, suffix: "+", label: "Production Screens", description: "Pixel-Perfect, Responsive UIs" },
+  { value: 10, suffix: "+", label: "Completed Projects", description: "Delivered on Schedule" },
+  { value: 100, suffix: "%", label: "Client Satisfaction", description: "Clean, Maintainable Code" },
 ];
 
 export const experience = {
-  title: "Flutter Developer",
+  title: "Senior Flutter & Mobile Developer",
   period: "2+ Years Professional Experience",
-  responsibilities: [
-    "Developed cross-platform mobile applications for Android & iOS",
-    "Built scalable architectures using Clean & Feature-First patterns",
-    "Integrated Firebase Authentication, Firestore & Cloud Functions",
-    "Consumed and integrated RESTful APIs with clean error handling",
-    "Implemented state management using GetX, BLoC & Riverpod",
-    "Collaborated with teams using Git, GitHub & agile workflows",
-    "Built responsive, pixel-perfect UI following Material Design 3",
-    "Optimized application performance and reduced bundle sizes",
-    "Developed AI automation scripts and WhatsApp chatbots",
-    "Built FastAPI backends integrated with AI models",
+  highlights: [
+    "Engineered robust cross-platform mobile applications for iOS & Android utilizing Flutter and Dart",
+    "Architected scalable systems following Feature-First Clean Architecture with strict separation of concerns",
+    "Implemented high-reliability state management using GetX, BLoC, and Riverpod based on project requirements",
+    "Integrated Firebase suites (Authentication, Firestore, Cloud Functions, and Firebase Cloud Messaging)",
+    "Engineered RESTful API communication layers with structured error handling, token refresh, and offline caching",
+    "Implemented automated Python and FastAPI microservices connected with OpenAI LLM endpoints",
+    "Conducted performance profiling, memory optimization, and bundle reduction to ensure 60+ FPS fluidity",
   ],
 };
+

@@ -2,13 +2,29 @@ import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { services } from "../../data/portfolio";
 import { fadeInUp, staggerContainer } from "../../utils/animations";
+import { 
+  Wrench, 
+  Smartphone, 
+  Layers, 
+  Cpu, 
+  Globe2, 
+  Bot, 
+  Gauge, 
+  Mail, 
+  ArrowRight,
+  Sparkles,
+  ShieldCheck,
+  CheckCircle2
+} from "lucide-react";
+
+const serviceIcons = [Smartphone, Layers, Cpu, Globe2, Bot, Gauge];
 
 export default function Services() {
   const [ref, inView] = useInView({ threshold: 0.05, triggerOnce: true });
 
   return (
     <section id="services" ref={ref} className="section-padding" style={{ position: "relative" }}>
-      {/* Background */}
+      {/* Background ambient lighting */}
       <div
         style={{
           position: "absolute",
@@ -23,12 +39,15 @@ export default function Services() {
         <motion.div variants={staggerContainer} initial="hidden" animate={inView ? "visible" : "hidden"}>
           {/* Header */}
           <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "clamp(40px, 6vw, 72px)" }}>
-            <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>🛠️ Services</span>
-            <h2 className="section-title" style={{ color: "#f1f5f9", marginBottom: "14px", display: "block" }}>
-              What I <span className="gradient-text">Offer</span>
+            <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>
+              <Wrench size={14} />
+              <span>Engineering Services</span>
+            </span>
+            <h2 className="section-title" style={{ marginBottom: "14px", display: "block" }}>
+              What I <span className="gradient-text">Deliver</span>
             </h2>
-            <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "clamp(0.9rem, 2vw, 1rem)", maxWidth: "480px", margin: "0 auto" }}>
-              End-to-end development services tailored to your needs
+            <p style={{ color: "#cbd5e1", fontSize: "clamp(0.92rem, 2vw, 1.02rem)", maxWidth: "520px", margin: "0 auto" }}>
+              Full lifecycle mobile engineering and backend automation services tailored for startups and scaling teams
             </p>
           </motion.div>
 
@@ -36,161 +55,189 @@ export default function Services() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))",
-              gap: "clamp(14px, 2.5vw, 20px)",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+              gap: "clamp(16px, 2.5vw, 24px)",
             }}
           >
-            {services.map((service, i) => (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-                transition={{ delay: i * 0.06, duration: 0.5, ease: "easeOut" }}
-                whileHover={{ y: -6 }}
-                style={{
-                  padding: "clamp(20px, 3vw, 28px)",
-                  background: "rgba(10,10,20,0.6)",
-                  backdropFilter: "blur(20px)",
-                  border: "1px solid rgba(139,92,246,0.1)",
-                  borderRadius: "16px",
-                  position: "relative",
-                  overflow: "hidden",
-                  transition: "all 0.4s ease",
-                  cursor: "default",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(139,92,246,0.3)";
-                  (e.currentTarget as HTMLElement).style.background = "rgba(139,92,246,0.06)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(139,92,246,0.1)";
-                  (e.currentTarget as HTMLElement).style.background = "rgba(10,10,20,0.6)";
-                }}
-              >
-                {/* Bottom border animation */}
-                <div
+            {services.map((service, i) => {
+              const Icon = serviceIcons[i % serviceIcons.length];
+              return (
+                <motion.div
+                  key={service.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                  transition={{ delay: i * 0.06, duration: 0.45, ease: "easeOut" }}
+                  whileHover={{ y: -4 }}
+                  className="glass-card"
                   style={{
-                    position: "absolute",
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    height: "2px",
-                    background: "linear-gradient(90deg, #8b5cf6, #38bdf8)",
-                    transform: "scaleX(0)",
-                    transformOrigin: "left",
-                    transition: "transform 0.4s ease",
-                  }}
-                  className="service-bottom-line"
-                />
-
-                {/* Icon */}
-                <div
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "12px",
-                    background: "rgba(139,92,246,0.1)",
-                    border: "1px solid rgba(139,92,246,0.2)",
+                    padding: "clamp(22px, 3vw, 30px)",
+                    borderRadius: "20px",
+                    position: "relative",
+                    overflow: "hidden",
+                    cursor: "default",
                     display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "1.4rem",
-                    marginBottom: "16px",
+                    flexDirection: "column",
                   }}
                 >
-                  {service.icon}
-                </div>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
+                    {/* Icon */}
+                    <div
+                      style={{
+                        width: "48px",
+                        height: "48px",
+                        borderRadius: "14px",
+                        background: "rgba(139, 92, 246, 0.12)",
+                        border: "1px solid rgba(139, 92, 246, 0.25)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "#c4b5fd",
+                      }}
+                    >
+                      <Icon size={22} />
+                    </div>
 
-                <h3
-                  style={{
-                    fontFamily: "'Space Grotesk', sans-serif",
-                    fontSize: "clamp(0.95rem, 2vw, 1.05rem)",
-                    fontWeight: 700,
-                    color: "#f1f5f9",
-                    marginBottom: "8px",
-                    letterSpacing: "-0.01em",
-                  }}
-                >
-                  {service.title}
-                </h3>
-                <p
-                  style={{
-                    color: "rgba(148,163,184,0.75)",
-                    fontSize: "clamp(0.82rem, 1.8vw, 0.86rem)",
-                    lineHeight: 1.7,
-                  }}
-                >
-                  {service.description}
-                </p>
-              </motion.div>
-            ))}
+                    <span
+                      style={{
+                        padding: "3px 10px",
+                        background: "rgba(255, 255, 255, 0.03)",
+                        border: "1px solid rgba(255, 255, 255, 0.07)",
+                        borderRadius: "100px",
+                        fontSize: "0.68rem",
+                        fontWeight: 600,
+                        color: "#a78bfa",
+                        fontFamily: "'JetBrains Mono', monospace",
+                        textTransform: "uppercase",
+                        letterSpacing: "0.06em",
+                      }}
+                    >
+                      {service.category}
+                    </span>
+                  </div>
+
+                  <h3
+                    style={{
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontSize: "clamp(1.05rem, 2vw, 1.15rem)",
+                      fontWeight: 700,
+                      color: "#f8fafc",
+                      marginBottom: "10px",
+                      letterSpacing: "-0.01em",
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    {service.title}
+                  </h3>
+                  
+                  <p
+                    style={{
+                      color: "#cbd5e1",
+                      fontSize: "clamp(0.84rem, 1.8vw, 0.9rem)",
+                      lineHeight: 1.7,
+                      marginBottom: "20px",
+                      flex: 1,
+                    }}
+                  >
+                    {service.description}
+                  </p>
+
+                  {/* Key Skills Pills */}
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", paddingTop: "12px", borderTop: "1px solid rgba(255, 255, 255, 0.05)" }}>
+                    {service.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        style={{
+                          padding: "3px 9px",
+                          background: "rgba(139, 92, 246, 0.06)",
+                          border: "1px solid rgba(139, 92, 246, 0.15)",
+                          borderRadius: "6px",
+                          fontSize: "0.72rem",
+                          fontWeight: 500,
+                          color: "#cbd5e1",
+                          fontFamily: "'JetBrains Mono', monospace",
+                        }}
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
 
-          {/* CTA */}
-          <motion.div variants={fadeInUp} style={{ marginTop: "clamp(40px, 6vw, 64px)", textAlign: "center" }}>
+          {/* Direct Collaboration CTA */}
+          <motion.div variants={fadeInUp} style={{ marginTop: "clamp(48px, 6vw, 72px)", textAlign: "center" }}>
             <div
               className="glass-card"
               style={{
-                borderRadius: "20px",
-                padding: "clamp(24px, 5vw, 48px)",
-                maxWidth: "680px",
+                borderRadius: "24px",
+                padding: "clamp(28px, 5vw, 52px)",
+                maxWidth: "760px",
                 margin: "0 auto",
-                background: "linear-gradient(135deg, rgba(139,92,246,0.08), rgba(56,189,248,0.04))",
-                border: "1px solid rgba(139,92,246,0.2)",
+                background: "linear-gradient(135deg, rgba(139,92,246,0.1), rgba(56,189,248,0.05))",
+                border: "1px solid rgba(139,92,246,0.25)",
               }}
             >
-              <div style={{ fontSize: "clamp(2.2rem, 5vw, 3rem)", marginBottom: "16px" }}>🤝</div>
+              <div
+                style={{
+                  width: "56px",
+                  height: "56px",
+                  borderRadius: "16px",
+                  background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "white",
+                  margin: "0 auto 20px",
+                  boxShadow: "0 0 30px rgba(124,58,237,0.35)",
+                }}
+              >
+                <Sparkles size={24} />
+              </div>
+
               <h3
                 style={{
                   fontFamily: "'Space Grotesk', sans-serif",
-                  fontSize: "clamp(1.25rem, 3vw, 1.6rem)",
+                  fontSize: "clamp(1.35rem, 3.5vw, 1.85rem)",
                   fontWeight: 700,
-                  color: "#f1f5f9",
-                  marginBottom: "10px",
+                  color: "#f8fafc",
+                  marginBottom: "12px",
                   letterSpacing: "-0.02em",
                 }}
               >
-                Let's Build Something <span className="gradient-text">Amazing</span>
+                Have a Mobile Application or Automation Project?
               </h3>
-              <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "clamp(0.88rem, 2vw, 0.95rem)", lineHeight: 1.7, marginBottom: "28px" }}>
-                Have a project in mind? I'd love to hear about it. Let's discuss how I can help bring your vision to life.
+              <p style={{ color: "#cbd5e1", fontSize: "clamp(0.9rem, 2vw, 1rem)", lineHeight: 1.7, marginBottom: "28px", maxWidth: "560px", margin: "0 auto 28px" }}>
+                Let's discuss technical requirements, architectural feasibility, and implementation roadmaps for your product.
               </p>
+              
               <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
                 <a
                   href="mailto:abdulrehman78ali@gmail.com"
+                  className="btn-primary"
                   style={{
-                    padding: "12px clamp(20px, 4vw, 28px)",
-                    background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
-                    borderRadius: "12px",
-                    color: "white",
-                    fontSize: "0.88rem",
-                    fontWeight: 600,
-                    fontFamily: "'Space Grotesk', sans-serif",
-                    textDecoration: "none",
-                    boxShadow: "0 0 30px rgba(139,92,246,0.3)",
+                    padding: "13px clamp(22px, 4vw, 32px)",
+                    fontSize: "0.92rem",
                     whiteSpace: "nowrap",
                   }}
                 >
-                  Start a Project 🚀
+                  <Mail size={16} />
+                  <span>Start a Technical Discussion</span>
                 </a>
                 <a
                   href="https://github.com/rehman1783"
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="btn-secondary"
                   style={{
-                    padding: "12px clamp(20px, 4vw, 28px)",
-                    background: "transparent",
-                    border: "1px solid rgba(139,92,246,0.35)",
-                    borderRadius: "12px",
-                    color: "#a78bfa",
-                    fontSize: "0.88rem",
-                    fontWeight: 600,
-                    fontFamily: "'Space Grotesk', sans-serif",
-                    textDecoration: "none",
+                    padding: "13px clamp(20px, 4vw, 28px)",
+                    fontSize: "0.92rem",
                     whiteSpace: "nowrap",
                   }}
                 >
-                  View My Work
+                  <span>Review Code Architecture</span>
+                  <ArrowRight size={15} />
                 </a>
               </div>
             </div>
@@ -200,4 +247,5 @@ export default function Services() {
     </section>
   );
 }
+
 

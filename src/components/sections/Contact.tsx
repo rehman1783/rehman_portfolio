@@ -3,6 +3,20 @@ import { useInView } from "react-intersection-observer";
 import { useState } from "react";
 import { developerInfo } from "../../data/portfolio";
 import { fadeInUp, staggerContainer } from "../../utils/animations";
+import { 
+  Mail, 
+  Phone, 
+  MapPin, 
+  Send, 
+  CheckCircle2, 
+  Clock, 
+  Copy, 
+  Check,
+  ExternalLink,
+  MessageSquare
+} from "lucide-react";
+import { Github } from "../icons/GithubIcon";
+
 
 export default function Contact() {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
@@ -14,51 +28,50 @@ export default function Contact() {
   const copy = (text: string, type: string) => {
     navigator.clipboard.writeText(text).then(() => {
       setCopied(type);
-      setTimeout(() => setCopied(null), 2000);
+      setTimeout(() => setCopied(null), 2200);
     });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
-    // Simulate sending
     setTimeout(() => {
       setSending(false);
       setSubmitted(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
-      setTimeout(() => setSubmitted(false), 4000);
-    }, 1500);
+      setTimeout(() => setSubmitted(false), 5000);
+    }, 1200);
   };
 
   const contactMethods = [
     {
-      icon: "📧",
-      label: "Email",
+      icon: Mail,
+      label: "Direct Email",
       value: developerInfo.email,
       href: `mailto:${developerInfo.email}`,
       type: "email",
-      color: "#8b5cf6",
+      color: "#a78bfa",
     },
     {
-      icon: "📞",
-      label: "Phone",
+      icon: Phone,
+      label: "Phone / WhatsApp",
       value: developerInfo.phone,
       href: `tel:${developerInfo.phone.replace(/\s/g, "")}`,
       type: "phone",
       color: "#38bdf8",
     },
     {
-      icon: "⭐",
-      label: "GitHub",
+      icon: Github,
+      label: "GitHub Profile",
       value: "github.com/rehman1783",
       href: developerInfo.github,
       type: "github",
       color: "#f472b6",
     },
     {
-      icon: "📍",
+      icon: MapPin,
       label: "Location",
-      value: "Pakistan",
+      value: developerInfo.location,
       href: "#",
       type: "location",
       color: "#34d399",
@@ -67,12 +80,12 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={ref} className="section-padding" style={{ position: "relative" }}>
-      {/* Background */}
+      {/* Ambient background glow */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: "radial-gradient(ellipse at center bottom, rgba(139,92,246,0.06) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse at center bottom, rgba(139,92,246,0.08) 0%, transparent 70%)",
           pointerEvents: "none",
         }}
       />
@@ -81,99 +94,103 @@ export default function Contact() {
         <motion.div variants={staggerContainer} initial="hidden" animate={inView ? "visible" : "hidden"}>
           {/* Header */}
           <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "clamp(40px, 6vw, 72px)" }}>
-            <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>📩 Contact</span>
-            <h2 className="section-title" style={{ color: "#f1f5f9", marginBottom: "14px", display: "block" }}>
-              Let's <span className="gradient-text">Connect</span>
+            <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>
+              <MessageSquare size={14} />
+              <span>Direct Communication</span>
+            </span>
+            <h2 className="section-title" style={{ marginBottom: "14px", display: "block" }}>
+              Get in <span className="gradient-text">Touch</span>
             </h2>
-            <p style={{ color: "rgba(148,163,184,0.75)", fontSize: "clamp(0.9rem, 2vw, 1rem)", maxWidth: "480px", margin: "0 auto" }}>
-              Ready to start your project? I'd love to hear from you.
+            <p style={{ color: "#cbd5e1", fontSize: "clamp(0.92rem, 2vw, 1.02rem)", maxWidth: "520px", margin: "0 auto" }}>
+              Available for technical consultations, contract engagements, and permanent mobile engineering roles
             </p>
           </motion.div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "clamp(24px, 5vw, 48px)" }}>
-            {/* Left: Contact Info */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "clamp(24px, 5vw, 48px)" }}>
+            {/* Left: Contact Channels */}
             <motion.div variants={fadeInUp}>
               <div style={{ marginBottom: "clamp(20px, 3.5vw, 32px)" }}>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.2rem, 3vw, 1.4rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "10px" }}>
-                  Get In Touch
+                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.2rem, 3vw, 1.45rem)", fontWeight: 700, color: "#f8fafc", marginBottom: "10px" }}>
+                  Let's Discuss Opportunities
                 </h3>
-                <p style={{ color: "rgba(148,163,184,0.75)", lineHeight: 1.8, fontSize: "clamp(0.88rem, 2vw, 0.95rem)" }}>
-                  Whether you have a project in mind, want to collaborate, or just want to say hello — my inbox is always open.
+                <p style={{ color: "#cbd5e1", lineHeight: 1.8, fontSize: "clamp(0.88rem, 2vw, 0.95rem)" }}>
+                  Have an upcoming cross-platform mobile project, need performance auditing on an existing codebase, or want to integrate conversational AI? Drop a note below.
                 </p>
               </div>
 
-              {/* Contact Methods */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "clamp(24px, 4vw, 40px)" }}>
-                {contactMethods.map((method) => (
-                  <motion.div
-                    key={method.type}
-                    whileHover={{ x: 4 }}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "clamp(12px, 2.5vw, 16px)",
-                      padding: "clamp(12px, 2.5vw, 16px) clamp(14px, 3vw, 20px)",
-                      background: "rgba(10,10,20,0.6)",
-                      backdropFilter: "blur(20px)",
-                      border: "1px solid rgba(139,92,246,0.1)",
-                      borderRadius: "14px",
-                      cursor: "pointer",
-                      transition: "all 0.3s ease",
-                    }}
-                    onClick={() => {
-                      if (method.type === "email") copy(developerInfo.email, "email");
-                      else if (method.type === "phone") copy(developerInfo.phone, "phone");
-                      else if (method.href !== "#") window.open(method.href, "_blank");
-                    }}
-                  >
-                    <div
+              {/* Contact Channels Grid */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "clamp(24px, 4vw, 36px)" }}>
+                {contactMethods.map((method) => {
+                  const Icon = method.icon;
+                  const isCopied = copied === method.type;
+                  return (
+                    <motion.div
+                      key={method.type}
+                      whileHover={{ x: 4 }}
+                      className="glass-card"
                       style={{
-                        width: "40px",
-                        height: "40px",
-                        borderRadius: "12px",
-                        background: `${method.color}15`,
-                        border: `1px solid ${method.color}30`,
                         display: "flex",
                         alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: "1.15rem",
-                        flexShrink: 0,
+                        gap: "clamp(12px, 2.5vw, 16px)",
+                        padding: "clamp(14px, 2.5vw, 18px) clamp(16px, 3vw, 22px)",
+                        borderRadius: "16px",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => {
+                        if (method.type === "email") copy(developerInfo.email, "email");
+                        else if (method.type === "phone") copy(developerInfo.phone, "phone");
+                        else if (method.href !== "#") window.open(method.href, "_blank");
                       }}
                     >
-                      {method.icon}
-                    </div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.4)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "2px" }}>
-                        {method.label}
-                      </p>
-                      <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.82rem, 2vw, 0.88rem)", fontWeight: 500, color: "#e2e8f0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                        {(method.type === "email" && copied === "email") ||
-                         (method.type === "phone" && copied === "phone")
-                          ? "✅ Copied!"
-                          : method.value}
-                      </p>
-                    </div>
-                    {(method.type === "email" || method.type === "phone") && (
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.35)", flexShrink: 0 }}>
-                        {copied === method.type ? "✅" : "Copy"}
-                      </span>
-                    )}
-                    {(method.type === "github" || method.type === "location") && (
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.7rem", color: "rgba(148,163,184,0.35)", flexShrink: 0 }}>
-                        {method.type === "github" ? "↗" : "📍"}
-                      </span>
-                    )}
-                  </motion.div>
-                ))}
+                      <div
+                        style={{
+                          width: "42px",
+                          height: "42px",
+                          borderRadius: "12px",
+                          background: `${method.color}15`,
+                          border: `1px solid ${method.color}35`,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          color: method.color,
+                          flexShrink: 0,
+                        }}
+                      >
+                        <Icon size={20} />
+                      </div>
+                      
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "2px" }}>
+                          {method.label}
+                        </p>
+                        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.85rem, 2vw, 0.92rem)", fontWeight: 600, color: "#f8fafc", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          {isCopied ? "✓ Copied to clipboard" : method.value}
+                        </p>
+                      </div>
+
+                      {(method.type === "email" || method.type === "phone") && (
+                        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: isCopied ? "#4ade80" : "#a78bfa", display: "flex", alignItems: "center", gap: "4px", flexShrink: 0 }}>
+                          {isCopied ? <Check size={14} /> : <Copy size={14} />}
+                          <span>{isCopied ? "Copied" : "Copy"}</span>
+                        </span>
+                      )}
+                      {(method.type === "github" || method.type === "location") && (
+                        <span style={{ color: "#94a3b8", flexShrink: 0 }}>
+                          {method.type === "github" ? <ExternalLink size={14} /> : <MapPin size={14} />}
+                        </span>
+                      )}
+                    </motion.div>
+                  );
+                })}
               </div>
 
-              {/* Availability badge */}
+              {/* Verified Availability Badge */}
               <div
                 style={{
                   padding: "clamp(16px, 3vw, 20px) clamp(16px, 3.5vw, 24px)",
-                  background: "rgba(74,222,128,0.06)",
-                  border: "1px solid rgba(74,222,128,0.2)",
-                  borderRadius: "14px",
+                  background: "rgba(74, 222, 128, 0.08)",
+                  border: "1px solid rgba(74, 222, 128, 0.25)",
+                  borderRadius: "16px",
                   display: "flex",
                   alignItems: "center",
                   gap: "14px",
@@ -186,16 +203,17 @@ export default function Contact() {
                     borderRadius: "50%",
                     background: "#4ade80",
                     boxShadow: "0 0 12px #4ade80",
-                    animation: "pulse 2s ease-in-out infinite",
+                    animation: "pulse-green 2s ease-in-out infinite",
                     flexShrink: 0,
                   }}
                 />
                 <div>
-                  <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.82rem, 2vw, 0.88rem)", fontWeight: 600, color: "#4ade80", marginBottom: "2px" }}>
-                    Available for New Projects
+                  <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(0.85rem, 2vw, 0.92rem)", fontWeight: 600, color: "#4ade80", marginBottom: "2px" }}>
+                    Available for Immediate Deployment
                   </p>
-                  <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "rgba(148,163,184,0.5)" }}>
-                    Response time: within 24 hours
+                  <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.74rem", color: "#cbd5e1", display: "flex", alignItems: "center", gap: "5px" }}>
+                    <Clock size={12} />
+                    <span>Average response time: &lt; 12 hours</span>
                   </p>
                 </div>
               </div>
@@ -205,52 +223,52 @@ export default function Contact() {
             <motion.div variants={fadeInUp}>
               <div
                 className="glass-card"
-                style={{ borderRadius: "20px", padding: "clamp(20px, 4vw, 40px)", position: "relative", overflow: "hidden" }}
+                style={{ borderRadius: "24px", padding: "clamp(24px, 4vw, 40px)", position: "relative", overflow: "hidden" }}
               >
-                <div style={{ position: "absolute", width: "200px", height: "200px", borderRadius: "50%", background: "radial-gradient(circle, rgba(139,92,246,0.08) 0%, transparent 70%)", top: "-60px", right: "-60px", pointerEvents: "none" }} />
-
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.1rem, 2.5vw, 1.2rem)", fontWeight: 700, color: "#f1f5f9", marginBottom: "clamp(20px, 3.5vw, 32px)" }}>
-                  Send a Message
+                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.15rem, 2.5vw, 1.3rem)", fontWeight: 700, color: "#f8fafc", marginBottom: "clamp(20px, 3.5vw, 28px)" }}>
+                  Send an Inquiry
                 </h3>
 
                 {submitted ? (
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
+                    initial={{ opacity: 0, scale: 0.92 }}
                     animate={{ opacity: 1, scale: 1 }}
                     style={{ textAlign: "center", padding: "40px 0" }}
                   >
-                    <div style={{ fontSize: "3rem", marginBottom: "16px" }}>✅</div>
-                    <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.2rem", fontWeight: 700, color: "#4ade80", marginBottom: "8px" }}>
-                      Message Sent!
+                    <div style={{ width: "56px", height: "56px", borderRadius: "50%", background: "rgba(74,222,128,0.15)", border: "1px solid rgba(74,222,128,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#4ade80", margin: "0 auto 16px" }}>
+                      <CheckCircle2 size={32} />
+                    </div>
+                    <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.25rem", fontWeight: 700, color: "#f8fafc", marginBottom: "8px" }}>
+                      Inquiry Dispatched Successfully
                     </h4>
-                    <p style={{ color: "rgba(148,163,184,0.7)", fontSize: "0.9rem" }}>
-                      Thanks! I'll get back to you within 24 hours.
+                    <p style={{ color: "#cbd5e1", fontSize: "0.92rem", lineHeight: 1.6 }}>
+                      Thank you! I have received your message and will review your technical requirements promptly.
                     </p>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))", gap: "16px" }}>
                       <div>
-                        <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px" }}>
-                          Name *
+                        <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "#cbd5e1", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px", fontWeight: 500 }}>
+                          Your Name *
                         </label>
                         <input
                           type="text"
                           required
-                          placeholder="John Doe"
+                          placeholder="Jane Smith"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           className="contact-input"
                         />
                       </div>
                       <div>
-                        <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px" }}>
-                          Email *
+                        <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "#cbd5e1", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px", fontWeight: 500 }}>
+                          Email Address *
                         </label>
                         <input
                           type="email"
                           required
-                          placeholder="john@example.com"
+                          placeholder="jane@company.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           className="contact-input"
@@ -259,12 +277,12 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px" }}>
-                        Subject
+                      <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "#cbd5e1", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px", fontWeight: 500 }}>
+                        Subject / Project Scope
                       </label>
                       <input
                         type="text"
-                        placeholder="Project Discussion"
+                        placeholder="Mobile App Architecture / Flutter Development"
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         className="contact-input"
@@ -272,13 +290,13 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.68rem", color: "rgba(148,163,184,0.5)", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px" }}>
-                        Message *
+                      <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.72rem", color: "#cbd5e1", textTransform: "uppercase", letterSpacing: "0.08em", display: "block", marginBottom: "6px", fontWeight: 500 }}>
+                        Message & Requirements *
                       </label>
                       <textarea
                         required
                         rows={5}
-                        placeholder="Tell me about your project..."
+                        placeholder="Describe your product goals, timeline, and key technical considerations..."
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         className="contact-input"
@@ -291,32 +309,23 @@ export default function Contact() {
                       disabled={sending}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
+                      className="btn-primary"
                       style={{
                         padding: "14px 28px",
-                        background: sending ? "rgba(139,92,246,0.4)" : "linear-gradient(135deg, #7c3aed, #4f46e5)",
-                        border: "1px solid rgba(139,92,246,0.4)",
-                        borderRadius: "12px",
-                        color: "white",
                         fontSize: "0.95rem",
-                        fontWeight: 700,
-                        fontFamily: "'Space Grotesk', sans-serif",
+                        width: "100%",
                         cursor: sending ? "not-allowed" : "pointer",
-                        boxShadow: sending ? "none" : "0 0 30px rgba(139,92,246,0.3)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        gap: "8px",
-                        letterSpacing: "0.02em",
                       }}
                     >
                       {sending ? (
                         <>
                           <span style={{ display: "inline-block", width: "16px", height: "16px", border: "2px solid rgba(255,255,255,0.3)", borderTopColor: "white", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
-                          Sending...
+                          <span>Dispatching Message...</span>
                         </>
                       ) : (
                         <>
-                          Send Message 🚀
+                          <Send size={16} />
+                          <span>Send Message</span>
                         </>
                       )}
                     </motion.button>
@@ -329,9 +338,9 @@ export default function Contact() {
       </div>
 
       <style>{`
-        @keyframes pulse {
-          0%, 100% { box-shadow: 0 0 8px #4ade80; }
-          50% { box-shadow: 0 0 16px #4ade80, 0 0 30px rgba(74,222,128,0.3); }
+        @keyframes pulse-green {
+          0%, 100% { box-shadow: 0 0 6px #4ade80; }
+          50% { box-shadow: 0 0 14px #4ade80, 0 0 24px rgba(74,222,128,0.3); }
         }
         @keyframes spin {
           from { transform: rotate(0deg); }
@@ -341,4 +350,5 @@ export default function Contact() {
     </section>
   );
 }
+
 

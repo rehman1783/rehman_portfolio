@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { techStack } from "../../data/portfolio";
 import { fadeInUp, staggerContainer } from "../../utils/animations";
+import { Cpu, Boxes } from "lucide-react";
 
 // Infinite marquee rows
 const row1 = techStack.slice(0, 8);
@@ -26,11 +27,11 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "8px",
-              padding: "clamp(8px, 1.5vw, 10px) clamp(12px, 2.5vw, 20px)",
-              background: "rgba(10,10,20,0.8)",
-              backdropFilter: "blur(10px)",
-              border: "1px solid rgba(139,92,246,0.12)",
+              gap: "10px",
+              padding: "clamp(8px, 1.5vw, 10px) clamp(14px, 2.5vw, 20px)",
+              background: "rgba(10, 14, 25, 0.85)",
+              backdropFilter: "blur(12px)",
+              border: "1px solid rgba(255, 255, 255, 0.08)",
               borderRadius: "100px",
               whiteSpace: "nowrap",
               flexShrink: 0,
@@ -47,7 +48,7 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: {
                 alignItems: "center",
                 justifyContent: "center",
                 fontFamily: "'JetBrains Mono', monospace",
-                fontSize: "0.55rem",
+                fontSize: "0.6rem",
                 fontWeight: 700,
                 color: tech.color,
               }}
@@ -57,9 +58,9 @@ function MarqueeRow({ items, direction = "left", speed = 40 }: {
             <span
               style={{
                 fontFamily: "'Space Grotesk', sans-serif",
-                fontSize: "clamp(0.78rem, 1.8vw, 0.85rem)",
-                fontWeight: 500,
-                color: "rgba(226,232,240,0.85)",
+                fontSize: "clamp(0.82rem, 1.8vw, 0.88rem)",
+                fontWeight: 600,
+                color: "#f8fafc",
               }}
             >
               {tech.name}
@@ -75,8 +76,8 @@ export default function TechStack() {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
-    <section ref={ref} style={{ padding: "clamp(48px, 6vw, 80px) 0", position: "relative", overflow: "hidden" }}>
-      {/* Background line */}
+    <section ref={ref} style={{ padding: "clamp(48px, 6vw, 72px) 0", position: "relative", overflow: "hidden" }}>
+      {/* Background ambient lighting */}
       <div
         style={{
           position: "absolute",
@@ -93,13 +94,16 @@ export default function TechStack() {
           animate={inView ? "visible" : "hidden"}
         >
           <motion.div variants={fadeInUp} style={{ textAlign: "center", marginBottom: "clamp(32px, 5vw, 48px)" }}>
-            <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>🔧 Tech Stack</span>
+            <span className="section-badge" style={{ marginBottom: "16px", display: "inline-flex" }}>
+              <Cpu size={14} />
+              <span>Core Tooling & SDKs</span>
+            </span>
             <h2
               style={{
                 fontFamily: "'Space Grotesk', sans-serif",
                 fontSize: "clamp(1.4rem, 3.5vw, 2rem)",
                 fontWeight: 700,
-                color: "#f1f5f9",
+                color: "#f8fafc",
                 letterSpacing: "-0.02em",
               }}
             >
@@ -117,4 +121,5 @@ export default function TechStack() {
     </section>
   );
 }
+
 

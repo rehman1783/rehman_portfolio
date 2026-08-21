@@ -1,51 +1,31 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { developerInfo } from "../../data/portfolio";
+import { 
+  Sparkles, 
+  Smartphone, 
+  Layers, 
+  ArrowRight, 
+  Mail, 
+  Phone, 
+  MapPin, 
+  CheckCircle2, 
+  Download,
+  Terminal,
+  Cpu,
+  Award,
+  Calendar
+} from "lucide-react";
+import { Github } from "../icons/GithubIcon";
 
 const ROLES = developerInfo.roles;
 
-const floatingIconsData = [
-  { icon: "📱", x: "8%", y: "20%", delay: 0, size: "2rem" },
-  { icon: "⚡", x: "88%", y: "15%", delay: 0.5, size: "1.8rem" },
-  { icon: "🔥", x: "5%", y: "70%", delay: 1, size: "1.6rem" },
-  { icon: "🎯", x: "92%", y: "65%", delay: 1.5, size: "1.7rem" },
-  { icon: "🚀", x: "15%", y: "45%", delay: 0.8, size: "1.5rem" },
-  { icon: "💜", x: "80%", y: "40%", delay: 1.2, size: "1.4rem" },
-  { icon: "🧩", x: "75%", y: "80%", delay: 0.3, size: "1.6rem" },
-  { icon: "⚙️", x: "25%", y: "85%", delay: 0.9, size: "1.5rem" },
+const engineeringHighlights = [
+  { label: "Flutter & Dart", icon: Smartphone, color: "#38bdf8" },
+  { label: "Clean Architecture", icon: Layers, color: "#a78bfa" },
+  { label: "Firebase & Cloud", icon: Cpu, color: "#fbbf24" },
+  { label: "AI & Automation", icon: Terminal, color: "#34d399" },
 ];
-
-function FloatingIcon({ item, index }: { item: typeof floatingIconsData[0]; index: number }) {
-  return (
-    <motion.div
-      className="hero-floating-icon"
-      initial={{ opacity: 0, scale: 0 }}
-      animate={{
-        opacity: 0.6,
-        scale: 1,
-        y: [0, -15, 0],
-        rotate: [0, 5, -5, 0],
-      }}
-      transition={{
-        opacity: { delay: 2.6 + item.delay, duration: 0.5 },
-        scale: { delay: 2.6 + item.delay, duration: 0.5 },
-        y: { duration: 4 + index * 0.5, repeat: Infinity, ease: "easeInOut", delay: item.delay },
-        rotate: { duration: 4 + index * 0.5, repeat: Infinity, ease: "easeInOut", delay: item.delay },
-      }}
-      style={{
-        position: "absolute",
-        left: item.x,
-        top: item.y,
-        fontSize: item.size,
-        pointerEvents: "none",
-        zIndex: 1,
-        filter: "drop-shadow(0 0 10px rgba(139,92,246,0.3))",
-      }}
-    >
-      {item.icon}
-    </motion.div>
-  );
-}
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -61,12 +41,12 @@ export default function Hero() {
     let timeout: ReturnType<typeof setTimeout>;
 
     if (!isDeleting && displayText === currentRole) {
-      timeout = setTimeout(() => setIsDeleting(true), 2200);
+      timeout = setTimeout(() => setIsDeleting(true), 2400);
     } else if (isDeleting && displayText === "") {
       setIsDeleting(false);
       setRoleIndex((i) => (i + 1) % ROLES.length);
     } else {
-      const speed = isDeleting ? 40 : 70;
+      const speed = isDeleting ? 35 : 65;
       timeout = setTimeout(() => {
         setDisplayText(
           isDeleting
@@ -99,16 +79,16 @@ export default function Hero() {
     }[] = [];
 
     const colors = ["rgba(139,92,246,", "rgba(56,189,248,", "rgba(236,72,153,"];
-    const count = window.innerWidth < 768 ? 30 : 60;
+    const count = window.innerWidth < 768 ? 25 : 50;
 
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
         size: Math.random() * 1.5 + 0.5,
-        alpha: Math.random() * 0.5 + 0.1,
+        alpha: Math.random() * 0.4 + 0.1,
         color: colors[Math.floor(Math.random() * colors.length)],
       });
     }
@@ -130,14 +110,14 @@ export default function Hero() {
         ctx.fillStyle = `${p.color}${p.alpha})`;
         ctx.fill();
 
-        // Draw connections
+        // Draw subtle connections
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[j].x - p.x;
           const dy = particles[j].y - p.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 100) {
+          if (dist < 90) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(139,92,246,${0.06 * (1 - dist / 100)})`;
+            ctx.strokeStyle = `rgba(139,92,246,${0.05 * (1 - dist / 90)})`;
             ctx.lineWidth = 0.5;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -178,8 +158,8 @@ export default function Hero() {
         alignItems: "center",
         justifyContent: "center",
         overflow: "hidden",
-        paddingTop: "clamp(80px, 12vh, 120px)",
-        paddingBottom: "clamp(40px, 6vh, 60px)",
+        paddingTop: "clamp(90px, 14vh, 130px)",
+        paddingBottom: "clamp(48px, 8vh, 72px)",
       }}
     >
       {/* Particle Canvas */}
@@ -193,59 +173,42 @@ export default function Hero() {
         }}
       />
 
-      {/* Background orbs */}
+      {/* Background radial orbs */}
       <div
         className="hero-orb"
         style={{
-          width: "min(600px, 90vw)",
-          height: "min(600px, 90vw)",
-          background: "radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%)",
-          top: "-100px",
+          width: "min(650px, 90vw)",
+          height: "min(650px, 90vw)",
+          background: "radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%)",
+          top: "-120px",
           left: "-100px",
-          animationDuration: "10s",
+          animationDuration: "12s",
         }}
       />
       <div
         className="hero-orb"
         style={{
-          width: "min(500px, 80vw)",
-          height: "min(500px, 80vw)",
+          width: "min(550px, 80vw)",
+          height: "min(550px, 80vw)",
           background: "radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%)",
-          bottom: "-50px",
-          right: "-50px",
-          animationDuration: "12s",
+          bottom: "-80px",
+          right: "-60px",
+          animationDuration: "14s",
           animationDelay: "-4s",
         }}
       />
-      <div
-        className="hero-orb"
-        style={{
-          width: "min(300px, 60vw)",
-          height: "min(300px, 60vw)",
-          background: "radial-gradient(circle, rgba(236,72,153,0.06) 0%, transparent 70%)",
-          top: "40%",
-          left: "60%",
-          animationDuration: "8s",
-          animationDelay: "-2s",
-        }}
-      />
 
-      {/* Grid background */}
+      {/* Subtle grid background */}
       <div
         className="grid-bg"
         style={{
           position: "absolute",
           inset: 0,
-          opacity: 0.4,
+          opacity: 0.35,
           pointerEvents: "none",
           zIndex: 0,
         }}
       />
-
-      {/* Floating Icons */}
-      {floatingIconsData.map((item, i) => (
-        <FloatingIcon key={i} item={item} index={i} />
-      ))}
 
       {/* Main Content */}
       <div
@@ -259,80 +222,69 @@ export default function Hero() {
           textAlign: "center",
         }}
       >
-        {/* Badge */}
+        {/* Availability Badge */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.4, duration: 0.6 }}
-          style={{ marginBottom: "clamp(20px, 4vh, 32px)" }}
+          transition={{ delay: 2.3, duration: 0.5 }}
+          style={{ marginBottom: "clamp(16px, 3vh, 24px)" }}
         >
-          <span className="section-badge">
+          <span className="section-badge" style={{ gap: "10px" }}>
             <span
               style={{
-                width: "6px",
-                height: "6px",
+                width: "8px",
+                height: "8px",
                 borderRadius: "50%",
                 background: "#4ade80",
                 display: "inline-block",
-                boxShadow: "0 0 8px #4ade80",
+                boxShadow: "0 0 10px #4ade80",
                 animation: "pulse-glow 2s ease-in-out infinite",
               }}
             />
-            Available for Work
+            <span>Available for Opportunities & Projects</span>
           </span>
         </motion.div>
 
-        {/* Name */}
+        {/* Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.55, duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
+          transition={{ delay: 2.45, duration: 0.65, ease: [0.23, 1, 0.32, 1] }}
           style={{
             fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: "clamp(2rem, 7vw, 5.2rem)",
+            fontSize: "clamp(2.2rem, 6.5vw, 4.8rem)",
             fontWeight: 800,
-            lineHeight: 1.1,
+            lineHeight: 1.12,
             letterSpacing: "-0.03em",
-            marginBottom: "16px",
-            color: "#f1f5f9",
+            marginBottom: "14px",
+            color: "#f8fafc",
             wordBreak: "break-word",
           }}
         >
-          Hi, I'm{" "}
-          <span
-            style={{
-              background: "linear-gradient(135deg, #a78bfa 0%, #38bdf8 50%, #ec4899 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              display: "inline-block",
-            }}
-          >
-            Abdul Rehman
-          </span>
+          Abdul Rehman
         </motion.h1>
 
-        {/* Typing Role */}
+        {/* Typing Role Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.7, duration: 0.6 }}
+          transition={{ delay: 2.6, duration: 0.5 }}
           style={{
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: "clamp(0.88rem, 2.5vw, 1.35rem)",
-            fontWeight: 500,
-            color: "rgba(167,139,250,0.9)",
-            marginBottom: "clamp(20px, 3vh, 28px)",
+            fontSize: "clamp(0.95rem, 2.8vw, 1.35rem)",
+            fontWeight: 600,
+            color: "#c4b5fd",
+            marginBottom: "clamp(16px, 2.5vh, 24px)",
             minHeight: "1.8em",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            gap: "4px",
+            gap: "6px",
             flexWrap: "wrap",
           }}
         >
-          <span style={{ color: "rgba(56,189,248,0.6)" }}>{"// "}</span>
-          <span>{displayText}</span>
+          <span style={{ color: "#38bdf8", opacity: 0.8 }}>❯</span>
+          <span className="gradient-text">{displayText}</span>
           <span
             style={{
               display: "inline-block",
@@ -345,122 +297,114 @@ export default function Hero() {
           />
         </motion.div>
 
-        {/* Description */}
+        {/* Clear Professional Value Proposition */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.85, duration: 0.6 }}
+          transition={{ delay: 2.75, duration: 0.55 }}
           style={{
-            fontSize: "clamp(0.9rem, 2vw, 1.08rem)",
-            color: "rgba(148,163,184,0.85)",
-            lineHeight: 1.75,
-            maxWidth: "680px",
-            margin: "0 auto clamp(28px, 5vh, 48px)",
+            fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
+            color: "#cbd5e1",
+            lineHeight: 1.8,
+            maxWidth: "720px",
+            margin: "0 auto clamp(24px, 4vh, 36px)",
             fontWeight: 400,
-            padding: "0 8px",
           }}
         >
-          Passionate Flutter Developer with{" "}
-          <span style={{ color: "#a78bfa", fontWeight: 600 }}>2+ years</span> of
-          experience building scalable, high-performance cross-platform mobile
-          applications with{" "}
-          <span style={{ color: "#38bdf8", fontWeight: 600 }}>
-            Clean Architecture
-          </span>{" "}
-          and modern state management.
+          Specializing in building robust, high-performance cross-platform mobile applications for <strong style={{ color: "#ffffff" }}>iOS & Android</strong> with <span style={{ color: "#a78bfa", fontWeight: 600 }}>Clean Architecture</span>, modern state management (GetX, BLoC, Riverpod), and AI-driven automation workflows.
         </motion.p>
 
-        {/* CTA Buttons */}
+        {/* Key Competency Pills */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 3.0, duration: 0.6 }}
+          transition={{ delay: 2.9, duration: 0.5 }}
+          style={{
+            display: "flex",
+            gap: "8px",
+            justifyContent: "center",
+            flexWrap: "wrap",
+            marginBottom: "clamp(28px, 4.5vh, 44px)",
+          }}
+        >
+          {engineeringHighlights.map((item) => {
+            const Icon = item.icon;
+            return (
+              <span
+                key={item.label}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  padding: "6px 14px",
+                  background: "rgba(255, 255, 255, 0.03)",
+                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  borderRadius: "100px",
+                  fontSize: "0.8rem",
+                  fontWeight: 500,
+                  color: "#e2e8f0",
+                  fontFamily: "'Space Grotesk', sans-serif",
+                }}
+              >
+                <Icon size={14} style={{ color: item.color }} />
+                <span>{item.label}</span>
+              </span>
+            );
+          })}
+        </motion.div>
+
+        {/* Action Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 3.05, duration: 0.55 }}
           className="hero-cta-group"
           style={{
             display: "flex",
             gap: "12px",
             justifyContent: "center",
             flexWrap: "wrap",
-            marginBottom: "clamp(36px, 6vh, 64px)",
+            marginBottom: "clamp(32px, 5vh, 52px)",
           }}
         >
           <motion.button
-            whileHover={{ scale: 1.04, y: -2 }}
+            whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => scrollToSection("projects")}
-            className="hero-cta-btn"
-            style={{
-              padding: "13px clamp(20px, 4vw, 32px)",
-              background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
-              border: "1px solid rgba(139,92,246,0.4)",
-              borderRadius: "12px",
-              color: "white",
-              fontSize: "0.92rem",
-              fontWeight: 600,
-              fontFamily: "'Space Grotesk', sans-serif",
-              cursor: "pointer",
-              boxShadow: "0 0 30px rgba(139,92,246,0.3)",
-              letterSpacing: "0.02em",
-              whiteSpace: "nowrap",
-            }}
+            className="btn-primary hero-cta-btn"
           >
-            View My Work 🚀
+            <span>Explore Featured Work</span>
+            <ArrowRight size={16} />
           </motion.button>
 
           <motion.button
-            whileHover={{ scale: 1.04, y: -2 }}
+            whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => scrollToSection("contact")}
-            className="hero-cta-btn"
-            style={{
-              padding: "13px clamp(20px, 4vw, 32px)",
-              background: "transparent",
-              border: "1px solid rgba(139,92,246,0.35)",
-              borderRadius: "12px",
-              color: "#a78bfa",
-              fontSize: "0.92rem",
-              fontWeight: 600,
-              fontFamily: "'Space Grotesk', sans-serif",
-              cursor: "pointer",
-              letterSpacing: "0.02em",
-              whiteSpace: "nowrap",
-            }}
+            className="btn-secondary hero-cta-btn"
           >
-            Contact Me
+            <Mail size={16} />
+            <span>Contact Developer</span>
           </motion.button>
 
           <motion.a
             href="https://github.com/rehman1783"
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.04, y: -2 }}
+            whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="hero-cta-btn"
-            style={{
-              padding: "13px clamp(20px, 4vw, 32px)",
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              borderRadius: "12px",
-              color: "#e2e8f0",
-              fontSize: "0.92rem",
-              fontWeight: 600,
-              fontFamily: "'Space Grotesk', sans-serif",
-              cursor: "pointer",
-              textDecoration: "none",
-              display: "inline-block",
-              letterSpacing: "0.02em",
-              whiteSpace: "nowrap",
-            }}
+            className="btn-secondary hero-cta-btn"
           >
-            GitHub ⭐
+            <Github size={16} />
+            <span>GitHub Profile</span>
           </motion.a>
         </motion.div>
 
-        {/* Quick Contact Info */}
+        {/* Quick Contact & Verified Channels */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 3.15, duration: 0.6 }}
+          transition={{ delay: 3.2, duration: 0.5 }}
           style={{
             display: "flex",
             gap: "10px",
@@ -471,112 +415,66 @@ export default function Hero() {
         >
           {[
             {
-              icon: "📧",
+              icon: Mail,
               label: "Email",
-              value: "abdulrehman78ali@gmail.com",
+              value: developerInfo.email,
               type: "email",
             },
             {
-              icon: "📞",
+              icon: Phone,
               label: "Phone",
-              value: "+92 305 4000178",
+              value: developerInfo.phone,
               type: "phone",
             },
             {
-              icon: "📍",
+              icon: MapPin,
               label: "Location",
-              value: "Pakistan",
+              value: developerInfo.location,
               type: "location",
             },
-          ].map((item) => (
-            <motion.button
-              key={item.type}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={() => {
-                if (item.type !== "location") {
-                  copyToClipboard(item.value, item.type);
-                }
-              }}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "8px clamp(12px, 3vw, 16px)",
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: "100px",
-                color: "rgba(148,163,184,0.8)",
-                fontSize: "clamp(0.72rem, 2vw, 0.8rem)",
-                fontFamily: "'Space Grotesk', sans-serif",
-                cursor: item.type !== "location" ? "pointer" : "default",
-                transition: "all 0.25s ease",
-                maxWidth: "100%",
-              }}
-            >
-              <span>{item.icon}</span>
-              <span
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <motion.button
+                key={item.type}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => {
+                  if (item.type !== "location") {
+                    copyToClipboard(item.value, item.type);
+                  }
+                }}
                 style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: "clamp(0.7rem, 2vw, 0.75rem)",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "7px clamp(12px, 2.5vw, 16px)",
+                  background: "rgba(255, 255, 255, 0.03)",
+                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  borderRadius: "100px",
+                  color: "#cbd5e1",
+                  fontSize: "clamp(0.75rem, 1.8vw, 0.82rem)",
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  cursor: item.type !== "location" ? "pointer" : "default",
+                  transition: "all 0.25s ease",
+                  maxWidth: "100%",
                 }}
               >
-                {copied === item.type ? "✅ Copied!" : item.value}
-              </span>
-            </motion.button>
-          ))}
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 3.5, duration: 0.5 }}
-          style={{
-            marginTop: "clamp(48px, 8vh, 80px)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "8px",
-          }}
-        >
-          <p
-            style={{
-              fontSize: "0.68rem",
-              fontFamily: "'JetBrains Mono', monospace",
-              color: "rgba(148,163,184,0.4)",
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
-            }}
-          >
-            Scroll to explore
-          </p>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            style={{
-              width: "22px",
-              height: "36px",
-              border: "1.5px solid rgba(139,92,246,0.3)",
-              borderRadius: "100px",
-              display: "flex",
-              alignItems: "flex-start",
-              justifyContent: "center",
-              padding: "5px",
-            }}
-          >
-            <div
-              style={{
-                width: "4px",
-                height: "7px",
-                background: "rgba(139,92,246,0.6)",
-                borderRadius: "100px",
-              }}
-            />
-          </motion.div>
+                <Icon size={14} style={{ color: "#a78bfa", flexShrink: 0 }} />
+                <span
+                  style={{
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: "clamp(0.72rem, 1.8vw, 0.78rem)",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {copied === item.type ? "✓ Copied to clipboard" : item.value}
+                </span>
+              </motion.button>
+            );
+          })}
         </motion.div>
       </div>
 
@@ -588,11 +486,6 @@ export default function Hero() {
         @keyframes pulse-glow {
           0%, 100% { box-shadow: 0 0 6px #4ade80; }
           50% { box-shadow: 0 0 12px #4ade80, 0 0 20px rgba(74,222,128,0.3); }
-        }
-        @media (max-width: 768px) {
-          .hero-floating-icon {
-            display: none !important;
-          }
         }
         @media (max-width: 480px) {
           .hero-cta-group {
@@ -608,4 +501,5 @@ export default function Hero() {
     </section>
   );
 }
+
 
